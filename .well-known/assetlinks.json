@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.andyolle.twa",
+        "sha256_cert_fingerprints": ["42:7A:D5:E5:B7:F9:0C:D7:34:A5:35:6D:F2:9E:D6:F9:65:95:F5:52:8F:60:20:04:F1:E8:C9:8B:8A:11:C6:2F"]
+      }
+    }]
