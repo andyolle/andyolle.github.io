@@ -1,0 +1,2893 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="mint-emerald">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malam Kamis Iuran - Manajemen Keuangan, Tabungan & Penyetoran Komunitas</title>
+<!-- PWA Manifest & Theme Meta -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0284c7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Malam Kamis Iuran">
+<link rel="apple-touch-icon" href="icon-192.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- 10 Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Lora:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Google Identity Services (OAuth 2.0) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <!-- jsPDF & jsPDF-AutoTable -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+    <style>
+        /* 7 Tema Warna Elegan */
+        :root, [data-theme="mint-emerald"] {
+            --bg-app: #f3f8f6;
+            --bg-card: #ffffff;
+            --bg-subtle: #e7f2ee;
+            --text-main: #0e2a21;
+            --text-muted: #506f65;
+            --border-color: #d1e3dc;
+            --accent: #059669;
+            --accent-hover: #047857;
+            --accent-soft: #d1fae5;
+            --accent-text: #065f46;
+            --header-bg: rgba(255, 255, 255, 0.94);
+        }
+        [data-theme="sky-cerah"] {
+            --bg-app: #f0f7ff;
+            --bg-card: #ffffff;
+            --bg-subtle: #e0f0fe;
+            --text-main: #0c2d48;
+            --text-muted: #4b6e8c;
+            --border-color: #cce3f8;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --accent-soft: #e0f2fe;
+            --accent-text: #075985;
+            --header-bg: rgba(255, 255, 255, 0.94);
+        }
+        [data-theme="putih-bersih"] {
+            --bg-app: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --accent: #1e293b;
+            --accent-hover: #0f172a;
+            --accent-soft: #e2e8f0;
+            --accent-text: #1e293b;
+            --header-bg: rgba(255, 255, 255, 0.96);
+        }
+        [data-theme="warm-cream"] {
+            --bg-app: #faf6f0;
+            --bg-card: #fffdf9;
+            --bg-subtle: #f2e9dc;
+            --text-main: #3b2a1e;
+            --text-muted: #78604e;
+            --border-color: #e4d6c3;
+            --accent: #b45309;
+            --accent-hover: #92400e;
+            --accent-soft: #fef3c7;
+            --accent-text: #78350f;
+            --header-bg: rgba(255, 253, 249, 0.94);
+        }
+        [data-theme="soft-lavender"] {
+            --bg-app: #f7f4fc;
+            --bg-card: #ffffff;
+            --bg-subtle: #ede7f8;
+            --text-main: #291c3e;
+            --text-muted: #675880;
+            --border-color: #ddd3ef;
+            --accent: #7c3aed;
+            --accent-hover: #6d28d9;
+            --accent-soft: #ede9fe;
+            --accent-text: #5b21b6;
+            --header-bg: rgba(255, 255, 255, 0.94);
+        }
+        [data-theme="silver-metalik"] {
+            --bg-app: #eef1f5;
+            --bg-card: #ffffff;
+            --bg-subtle: #e2e6ec;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border-color: #cbd2dc;
+            --accent: #475569;
+            --accent-hover: #334155;
+            --accent-soft: #e2e8f0;
+            --accent-text: #1e293b;
+            --header-bg: rgba(255, 255, 255, 0.94);
+        }
+        [data-theme="abu-gelap"] {
+            --bg-app: #111318;
+            --bg-card: #1a1e26;
+            --bg-subtle: #242934;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #323946;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --accent-soft: rgba(16, 185, 129, 0.16);
+            --accent-text: #34d399;
+            --header-bg: rgba(26, 30, 38, 0.94);
+        }
+
+        :root {
+            --app-font: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            font-family: var(--app-font);
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .theme-card { background-color: var(--bg-card); border-color: var(--border-color); color: var(--text-main); }
+        .theme-subtle { background-color: var(--bg-subtle); border-color: var(--border-color); }
+        .theme-muted { color: var(--text-muted); }
+        .theme-border { border-color: var(--border-color); }
+        .theme-header { background-color: var(--header-bg); border-color: var(--border-color); }
+        .btn-accent { background-color: var(--accent); color: #ffffff; }
+        .btn-accent:hover { background-color: var(--accent-hover); }
+        .badge-accent { background-color: var(--accent-soft); color: var(--accent-text); }
+        .text-accent-dynamic { color: var(--accent); }
+        .border-accent-dynamic { border-color: var(--accent); }
+
+        .theme-input {
+            background-color: var(--bg-subtle);
+            border-color: var(--border-color);
+            color: var(--text-main);
+        }
+        .theme-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-soft);
+        }
+
+        .font-mono-num {
+            font-family: 'Roboto Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-slide { animation: fadeSlide 0.2s ease-out forwards; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 lg:pb-8">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[140] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL LOGIN OAUTH 2.0 / MODE LOKAL (NON-BLOCKING)                   -->
+    <!-- =================================================================== -->
+    <div id="login-modal" class="fixed inset-0 z-[120] hidden bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="theme-card border rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-5 my-auto animate-fade-slide">
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 rounded-2xl btn-accent mx-auto flex items-center justify-center text-2xl shadow-lg">
+                    <i id="login-brand-icon" class="fa-solid fa-moon"></i>
+                </div>
+                <h2 id="login-brand-title" class="text-xl font-extrabold tracking-tight">Malam Kamis Iuran</h2>
+                <p class="text-xs theme-muted leading-relaxed">
+                    Manajemen Keuangan, Tabungan Anggota & Penyetoran Otomatis dengan Sinkronisasi Google Drive.
+                </p>
+            </div>
+
+            <div class="theme-subtle border rounded-2xl p-4 space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                    <span class="font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved text-emerald-500"></i> Google OAuth 2.0 Permanen
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600">Siap</span>
+                </div>
+                <p class="font-mono-num text-[10px] theme-muted break-all">
+                    870684493071-lil664fk9p6vbm7vicfvnfa5e10mvc47.apps.googleusercontent.com
+                </p>
+                <label class="flex items-center gap-2 pt-1 cursor-pointer select-none">
+                    <input type="checkbox" id="login-autologin-checkbox" checked class="rounded w-4 h-4 accent-emerald-600">
+                    <span class="font-semibold">Aktifkan Login Otomatis saat aplikasi dibuka kembali</span>
+                </label>
+            </div>
+
+            <div class="space-y-2.5">
+                <button type="button" onclick="triggerGoogleOAuthLogin(false)" class="w-full py-3.5 px-4 rounded-2xl btn-accent font-bold text-sm shadow-lg transition flex items-center justify-center gap-2.5">
+                    <i class="fa-brands fa-google"></i>
+                    <span>Masuk & Sinkron Google Drive</span>
+                </button>
+                <button type="button" onclick="enterOfflineLocalMode()" class="w-full py-3 px-4 rounded-2xl theme-subtle border font-semibold text-xs sm:text-sm hover:opacity-90 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-laptop-file"></i>
+                    <span>Lanjutkan Tanpa Drive (Mode Lokal)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- HEADER UTAMA                                                        -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-40 theme-header backdrop-blur-md border-b shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Brand -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl btn-accent flex items-center justify-center shadow-md shrink-0">
+                    <i id="header-logo-icon" class="fa-solid fa-moon text-lg"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 id="header-app-name" class="font-extrabold text-sm sm:text-lg tracking-tight truncate">Malam Kamis Iuran</h1>
+                    <div id="oauth-status-badge" class="flex items-center gap-1.5 text-[11px] theme-muted font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span> Mode Lokal
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-1 theme-subtle p-1 rounded-xl border">
+                <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-desktop px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard & Mutasi
+                </button>
+                <button onclick="switchTab('calendar')" data-tab="calendar" class="nav-desktop px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-calendar-check"></i> Kalender Penyetoran
+                </button>
+                <button onclick="switchTab('members')" data-tab="members" class="nav-desktop px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-users"></i> Anggota & Tabungan
+                </button>
+                <button onclick="switchTab('calculator')" data-tab="calculator" class="nav-desktop px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-calculator"></i> Kalkulator
+                </button>
+                <button onclick="switchTab('settings')" data-tab="settings" class="nav-desktop px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders"></i> Pengaturan
+                </button>
+            </nav>
+
+            <!-- Header Quick Actions -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button onclick="exportProfessionalPDF()" title="Unduh Laporan PDF" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span class="hidden sm:inline">PDF</span>
+                </button>
+
+                <button onclick="openResetZeroModal()" title="Reset Data Jadi Nol" class="px-2.5 sm:px-3 py-1.5 rounded-xl theme-subtle border text-rose-600 text-xs font-bold hover:opacity-85 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span class="hidden md:inline">Reset 0</span>
+                </button>
+
+                <button onclick="syncToGoogleDrive(false)" title="Sinkronisasi Google Drive" class="w-9 h-9 rounded-xl theme-subtle border flex items-center justify-center hover:opacity-80 transition">
+                    <i id="sync-icon" class="fa-solid fa-cloud-arrow-up text-accent-dynamic text-sm"></i>
+                </button>
+
+                <button onclick="openLoginOrAccountModal()" class="px-2.5 py-1.5 rounded-xl theme-subtle border text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition">
+                    <i class="fa-brands fa-google text-accent-dynamic"></i>
+                    <span id="header-user-label" class="max-w-[75px] truncate">Lokal</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT                                                        -->
+    <!-- =================================================================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex-1 w-full">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1: DASHBOARD & CRUD MUTASI PEMBAYARAN                       -->
+        <!-- =============================================================== -->
+        <section id="tab-dashboard" class="tab-view space-y-6 animate-fade-slide">
+
+            <!-- 4 Kartu KPI Utama (Otomatis Berkurang Saat Mutasi Dihapus) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Kas Terkumpul / Saldo Akhir Kas -->
+                <div class="theme-card border rounded-2xl p-5 shadow-sm">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider theme-muted">Kas Terkumpul (Saldo Kas)</p>
+                            <h2 id="kpi-kas-terkumpul" class="text-2xl font-extrabold font-mono-num mt-1.5 text-accent-dynamic">Rp 0</h2>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl badge-accent flex items-center justify-center">
+                            <i class="fa-solid fa-vault text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="text-[11px] theme-muted mt-3 flex items-center justify-between">
+                        <span>Kas Masuk: <strong id="kpi-total-in" class="text-emerald-600 font-mono-num">Rp 0</strong></span>
+                        <span>Keluar/Setor: <strong id="kpi-total-out" class="text-rose-600 font-mono-num">Rp 0</strong></span>
+                    </div>
+                </div>
+
+                <!-- Total Tabungan Anggota -->
+                <div class="theme-card border rounded-2xl p-5 shadow-sm">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider theme-muted">Total Tabungan Anggota</p>
+                            <h2 id="kpi-total-tabungan" class="text-2xl font-extrabold font-mono-num mt-1.5">Rp 0</h2>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl theme-subtle border flex items-center justify-center text-sky-500">
+                            <i class="fa-solid fa-piggy-bank text-lg"></i>
+                        </div>
+                    </div>
+                    <p class="text-xs theme-muted mt-3">Cadangan potong otomatis saat kas kurang</p>
+                </div>
+
+                <!-- Target Penyetoran & Kas Setoran Selanjutnya -->
+                <div class="theme-card border rounded-2xl p-5 shadow-sm">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider theme-muted">Target Penyetoran</p>
+                            <h2 id="kpi-target-setor" class="text-2xl font-extrabold font-mono-num mt-1.5">Rp 0</h2>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl theme-subtle border flex items-center justify-center text-amber-500">
+                            <i class="fa-solid fa-bullseye text-lg"></i>
+                        </div>
+                    </div>
+                    <div id="kpi-target-status" class="mt-3 text-xs font-bold"></div>
+                </div>
+
+                <!-- Status Iuran Periode Berjalan -->
+                <div class="theme-card border rounded-2xl p-5 shadow-sm">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider theme-muted">Iuran Periode #<span id="kpi-period-num">1</span></p>
+                            <h2 id="kpi-member-paid" class="text-2xl font-extrabold font-mono-num mt-1.5">0 / 0</h2>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl theme-subtle border flex items-center justify-center text-indigo-500">
+                            <i class="fa-solid fa-users text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="w-full theme-subtle h-2 rounded-full mt-3 overflow-hidden">
+                        <div id="kpi-paid-bar" class="btn-accent h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner Eksekusi Penyetoran & Potong Tabungan Otomatis -->
+            <div class="theme-card border rounded-2xl p-5 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold badge-accent">Jadwal Rutin: Malam Kamis</span>
+                            <span class="text-xs theme-muted">Jadwal Berikutnya: <strong id="dash-next-schedule-date">-</strong></span>
+                            <span class="text-xs theme-muted">• Alokasi Setoran Berikutnya: <strong id="dash-next-alloc-fund" class="font-mono-num text-accent-dynamic">Rp 0</strong></span>
+                        </div>
+                        <h3 class="text-base font-extrabold">Penyetoran Kas Terkumpul & Pemotongan Tabungan Otomatis</h3>
+                        <p id="dash-sim-explanation" class="text-xs sm:text-sm theme-muted leading-relaxed">Memeriksa kecukupan kas terkumpul...</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button onclick="focusPaymentForm('KAS_MASUK')" class="px-3.5 py-2.5 rounded-xl theme-subtle border text-xs font-bold hover:opacity-90 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus text-accent-dynamic"></i> Catat Mutasi Baru
+                        </button>
+                        <button onclick="openSettlementModal()" class="px-4 py-2.5 rounded-xl btn-accent text-xs font-bold shadow-md transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-paper-plane"></i> Proses Penyetoran
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid 2 Kolom: Form CRUD Mutasi Pembayaran & Daftar Pembayaran Anggota -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Form Create / Update Mutasi Pembayaran -->
+                <div id="payment-form-card" class="lg:col-span-7 theme-card border rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b theme-border pb-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 id="form-tx-heading" class="text-base sm:text-lg font-extrabold">Input Mutasi Pembayaran & Kas</h3>
+                                <span id="edit-mode-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/15 text-amber-600">
+                                    Mode Edit Mutasi
+                                </span>
+                            </div>
+                            <p class="text-xs theme-muted">Catat atau edit mutasi kas masuk, pengeluaran, maupun potongan tabungan.</p>
+                        </div>
+                        <button type="button" id="btn-cancel-edit-tx" onclick="resetTxForm()" class="hidden px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 text-xs font-bold">
+                            <i class="fa-solid fa-xmark mr-1"></i> Batal Edit
+                        </button>
+                    </div>
+
+                    <form onsubmit="submitPaymentForm(event)" class="space-y-4">
+                        <input type="hidden" id="edit-tx-id" value="">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold theme-muted mb-1">Jenis Mutasi</label>
+                                <select id="tx-form-category" onchange="onTxCategoryChange()" class="w-full px-3 py-2.5 rounded-xl theme-input border text-xs sm:text-sm font-bold">
+                                    <option value="KAS_MASUK">Kas Masuk (Pembayaran Anggota)</option>
+                                    <option value="PEMASUKAN_LAIN">Kas Masuk (Pemasukan Lain)</option>
+                                    <option value="KAS_KELUAR">Kas Keluar (Pengeluaran)</option>
+                                </select>
+                            </div>
+
+                            <div id="tx-member-select-wrap">
+                                <label class="block text-xs font-bold theme-muted mb-1">Pilih Anggota</label>
+                                <select id="tx-form-member" class="w-full px-3 py-2.5 rounded-xl theme-input border text-xs sm:text-sm font-bold"></select>
+                            </div>
+
+                            <div id="tx-party-input-wrap" class="hidden">
+                                <label class="block text-xs font-bold theme-muted mb-1">Nama Pihak / Keterangan Sumber</label>
+                                <input type="text" id="tx-form-party" placeholder="Nama pihak terkait" class="w-full px-3 py-2.5 rounded-xl theme-input border text-xs sm:text-sm font-bold">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold theme-muted mb-1">Tanggal Mutasi</label>
+                                <input type="date" id="tx-form-date" required class="w-full px-3 py-2.5 rounded-xl theme-input border text-xs sm:text-sm font-bold">
+                            </div>
+                        </div>
+
+                        <!-- Pengatur Mode Nominal: Manual vs Otomatis dari Kalkulator / Tarif -->
+                        <div class="theme-subtle border rounded-2xl p-3.5 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider">Pengatur Nominal</span>
+                                <div class="inline-flex rounded-xl p-1 theme-card border">
+                                    <button type="button" id="btn-mode-manual" onclick="setNominalMode('MANUAL')" class="px-3 py-1 rounded-lg text-xs font-bold transition btn-accent">
+                                        <i class="fa-solid fa-keyboard mr-1"></i> Manual
+                                    </button>
+                                    <button type="button" id="btn-mode-calc" onclick="setNominalMode('CALCULATOR')" class="px-3 py-1 rounded-lg text-xs font-bold transition theme-muted">
+                                        <i class="fa-solid fa-calculator mr-1"></i> Otomatis dari Kalkulator
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                                <div class="sm:col-span-5">
+                                    <label class="block text-[11px] font-semibold theme-muted mb-1">Nominal (<span id="currency-label-inline">Rp</span>)</label>
+                                    <input type="number" id="tx-form-amount" min="1" step="any" required placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl theme-card border text-base font-extrabold font-mono-num focus:outline-none">
+                                </div>
+
+                                <!-- Tombol Cepat Manual -->
+                                <div id="panel-nominal-manual" class="sm:col-span-7 space-y-1">
+                                    <span class="block text-[11px] theme-muted font-semibold">Pilihan Cepat Nominal:</span>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <button type="button" onclick="applyManualPreset(db.settings.memberFee)" class="px-2.5 py-1.5 rounded-lg badge-accent text-xs font-mono-num font-bold">Tarif Iuran</button>
+                                        <button type="button" onclick="applyManualPreset(10000)" class="px-2.5 py-1.5 rounded-lg theme-card border text-xs font-mono-num font-bold">10.000</button>
+                                        <button type="button" onclick="applyManualPreset(25000)" class="px-2.5 py-1.5 rounded-lg theme-card border text-xs font-mono-num font-bold">25.000</button>
+                                        <button type="button" onclick="applyManualPreset(50000)" class="px-2.5 py-1.5 rounded-lg theme-card border text-xs font-mono-num font-bold">50.000</button>
+                                    </div>
+                                </div>
+
+                                <!-- Tombol Otomatis dari Kalkulator -->
+                                <div id="panel-nominal-calc" class="hidden sm:col-span-7 space-y-1">
+                                    <div class="flex items-center justify-between text-[11px]">
+                                        <span class="theme-muted">Hasil Kalkulator:</span>
+                                        <strong id="inline-calc-result-badge" class="font-mono-num text-accent-dynamic">Rp 0</strong>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <button type="button" onclick="pullFromCalculator('TOTAL')" class="px-2.5 py-1.5 rounded-lg btn-accent text-xs font-bold">Ambil Total</button>
+                                        <button type="button" onclick="pullFromCalculator('SPLIT')" class="px-2.5 py-1.5 rounded-lg theme-card border text-xs font-bold">Bagi Rata</button>
+                                        <button type="button" onclick="switchTab('calculator')" class="px-2.5 py-1.5 rounded-lg theme-card border text-xs font-bold text-accent-dynamic">Buka Kalkulator</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                            <div class="sm:col-span-8">
+                                <label class="block text-xs font-bold theme-muted mb-1">Keterangan Mutasi</label>
+                                <input type="text" id="tx-form-note" required placeholder="Contoh: Iuran Kas Malam Kamis Periode #1" class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-xs sm:text-sm">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <button type="submit" id="btn-submit-tx" class="w-full py-2.5 px-4 rounded-xl btn-accent font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-floppy-disk"></i> Simpan Mutasi
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Status Pembayaran Anggota Periode Aktif -->
+                <div class="lg:col-span-5 theme-card border rounded-2xl p-5 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between border-b theme-border pb-3">
+                        <div>
+                            <h3 class="font-extrabold text-base">Status Kas Anggota (Periode #<span id="dash-list-period">1</span>)</h3>
+                            <p class="text-[11px] theme-muted">Otomatis kembali <strong>Belum Bayar</strong> jika mutasinya dihapus.</p>
+                        </div>
+                        <button onclick="switchTab('members')" class="text-xs font-bold text-accent-dynamic hover:underline">Kelola Anggota</button>
+                    </div>
+                    <div id="dash-member-status-list" class="space-y-2 max-h-[345px] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+
+            <!-- =========================================================== -->
+            <!-- TABEL & KARTU CRUD MUTASI PEMBAYARAN & RIWAYAT KAS          -->
+            <!-- =========================================================== -->
+            <div class="theme-card border rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b theme-border pb-4">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-accent-dynamic"></i> Mutasi Pembayaran & Riwayat Kas (CRUD Lengkap)
+                        </h3>
+                        <p class="text-xs theme-muted">
+                            Setiap mutasi dapat di-<strong>Edit</strong> atau di-<strong>Hapus</strong>. Menghapus mutasi akan <strong>otomatis mengurangi saldo di Dashboard</strong> dan memulihkan status anggota/tabungan terkait.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" id="btn-bulk-delete-tx" onclick="bulkDeleteSelectedMutations()" class="hidden px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-trash-can"></i> Hapus Terpilih (<span id="selected-tx-count">0</span>)
+                        </button>
+                        <button type="button" onclick="exportProfessionalPDF()" class="px-3.5 py-2 rounded-xl theme-subtle border text-xs font-bold hover:opacity-90 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-pdf text-rose-600"></i> Unduh Laporan PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pencarian & Filter Mutasi -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div class="relative sm:col-span-5">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 theme-muted text-xs"></i>
+                        <input type="text" id="history-search" oninput="renderHistoryTable()" placeholder="Cari nama anggota, keterangan mutasi, atau tanggal..." class="w-full pl-9 pr-4 py-2.5 rounded-xl theme-input border text-xs sm:text-sm">
+                    </div>
+                    <div class="sm:col-span-4">
+                        <select id="history-filter-type" onchange="renderHistoryTable()" class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-xs sm:text-sm font-bold">
+                            <option value="ALL">Semua Jenis Mutasi</option>
+                            <option value="KAS_MASUK">Kas Masuk (Pembayaran Anggota)</option>
+                            <option value="PEMASUKAN_LAIN">Kas Masuk (Pemasukan Lain)</option>
+                            <option value="PENYETORAN">Penyetoran Kas</option>
+                            <option value="POTONG_TABUNGAN">Potong / Mutasi Tabungan</option>
+                            <option value="KAS_KELUAR">Kas Keluar (Pengeluaran)</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-3">
+                        <select id="history-filter-member" onchange="renderHistoryTable()" class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-xs sm:text-sm font-bold">
+                            <option value="ALL">Semua Anggota</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tabel Desktop Mutasi Pembayaran -->
+                <div class="hidden md:block overflow-x-auto rounded-xl border theme-border">
+                    <table class="w-full text-left text-sm">
+                        <thead class="theme-subtle text-xs uppercase theme-muted border-b theme-border">
+                            <tr>
+                                <th class="py-3 px-3 w-10 text-center">
+                                    <input type="checkbox" id="select-all-tx-checkbox" onchange="toggleSelectAllMutations(this.checked)" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer">
+                                </th>
+                                <th class="py-3 px-3">Tanggal</th>
+                                <th class="py-3 px-3">Jenis Mutasi</th>
+                                <th class="py-3 px-3">Anggota / Pihak</th>
+                                <th class="py-3 px-3">Keterangan</th>
+                                <th class="py-3 px-3 text-right">Nominal</th>
+                                <th class="py-3 px-4 text-center">Aksi CRUD</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body" class="divide-y theme-border"></tbody>
+                    </table>
+                </div>
+
+                <!-- Kartu Mobile Mutasi Pembayaran -->
+                <div id="history-mobile-cards" class="md:hidden space-y-3"></div>
+
+                <!-- Ringkasan Footer Mutasi Terfilter -->
+                <div id="history-filtered-summary" class="p-3.5 rounded-xl theme-subtle border flex flex-wrap items-center justify-between gap-2 text-xs font-bold"></div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: KALENDER PENYETORAN & POTONG TABUNGAN OTOMATIS           -->
+        <!-- =============================================================== -->
+        <section id="tab-calendar" class="tab-view hidden space-y-6 animate-fade-slide">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Kalender Bulanan -->
+                <div class="lg:col-span-7 theme-card border rounded-2xl p-5 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b theme-border pb-3">
+                        <div>
+                            <h2 id="cal-header-label" class="text-lg font-extrabold">Desember 2026</h2>
+                            <p class="text-xs theme-muted">Klik tanggal untuk melihat jadwal penyetoran & opsi pemotongan tabungan otomatis.</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="shiftCalendarMonth(-1)" class="w-9 h-9 rounded-xl theme-subtle border flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                            <button onclick="resetCalendarToday()" class="px-3 h-9 rounded-xl theme-subtle border text-xs font-bold">Hari Ini</button>
+                            <button onclick="shiftCalendarMonth(1)" class="w-9 h-9 rounded-xl theme-subtle border flex items-center justify-center"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4 text-[11px] font-semibold theme-muted">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Sudah Disetor</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Jadwal Penyetoran / Malam Kamis</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Ada Kas Masuk</span>
+                    </div>
+
+                    <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-extrabold theme-muted">
+                        <div class="py-1 text-rose-500">Min</div>
+                        <div class="py-1">Sen</div>
+                        <div class="py-1">Sel</div>
+                        <div class="py-1">Rab</div>
+                        <div class="py-1 text-accent-dynamic">Kam</div>
+                        <div class="py-1">Jum</div>
+                        <div class="py-1">Sab</div>
+                    </div>
+                    <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5"></div>
+                </div>
+
+                <!-- Detail Tanggal Terpilih & Form Rancang Jadwal Penyetoran -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="theme-card border rounded-2xl p-5 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between border-b theme-border pb-3">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-accent-dynamic">Tanggal Terpilih</span>
+                                <h3 id="cal-selected-human" class="text-base font-extrabold mt-0.5">-</h3>
+                            </div>
+                            <button onclick="openSettlementModal(calSelectedDate)" class="px-3.5 py-2 rounded-xl btn-accent text-xs font-bold shadow-sm">
+                                <i class="fa-solid fa-bolt mr-1"></i> Setor Tanggal Ini
+                            </button>
+                        </div>
+
+                        <div id="cal-selected-sim-panel" class="theme-subtle border rounded-xl p-4 space-y-2.5 text-xs"></div>
+
+                        <!-- Form Rancang Jadwal Penyetoran -->
+                        <form onsubmit="addScheduleItem(event)" class="pt-3 border-t theme-border space-y-3">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider theme-muted">Rancang Jadwal Penyetoran pada Tanggal Ini</h4>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[11px] font-semibold theme-muted mb-1">Judul Jadwal</label>
+                                    <input type="text" id="sched-title" required placeholder="Setoran Malam Kamis" class="w-full px-3 py-2 rounded-xl theme-input border text-xs font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold theme-muted mb-1">Target Setoran</label>
+                                    <input type="number" id="sched-target" min="1" required class="w-full px-3 py-2 rounded-xl theme-input border text-xs font-bold font-mono-num">
+                                </div>
+                            </div>
+                            <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
+                                <input type="checkbox" id="sched-auto-deduct" checked class="w-4 h-4 rounded accent-emerald-600">
+                                <span class="font-semibold">Otomatis potong tabungan anggota belum bayar jika kas kurang</span>
+                            </label>
+                            <button type="submit" class="w-full py-2.5 rounded-xl theme-subtle border font-bold text-xs hover:opacity-90 transition">
+                                + Simpan Jadwal Penyetoran
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daftar Jadwal Penyetoran & Riwayat Eksekusi Penyetoran -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 theme-card border rounded-2xl p-5 shadow-sm space-y-3">
+                    <h3 class="font-extrabold text-base border-b theme-border pb-3">Daftar Jadwal Penyetoran Terdaftar</h3>
+                    <div id="schedules-list-container" class="space-y-2.5"></div>
+                </div>
+
+                <div class="lg:col-span-7 theme-card border rounded-2xl p-5 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between border-b theme-border pb-3">
+                        <div>
+                            <h3 class="font-extrabold text-base">Riwayat Eksekusi Penyetoran Kas</h3>
+                            <p class="text-xs theme-muted">Hapus riwayat setoran akan otomatis mengembalikan Kas Terkumpul & Tabungan terpotong.</p>
+                        </div>
+                        <button onclick="openSettlementModal()" class="px-3.5 py-2 rounded-xl btn-accent text-xs font-bold">+ Proses Setoran</button>
+                    </div>
+                    <div id="settlement-records-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3: ANGGOTA & CRUD MUTASI TABUNGAN ANGGOTA                   -->
+        <!-- =============================================================== -->
+        <section id="tab-members" class="tab-view hidden space-y-6 animate-fade-slide">
+            <div class="theme-card border rounded-2xl p-5 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-extrabold">Manajemen Anggota & Saldo Tabungan</h2>
+                        <p class="text-xs theme-muted">Kelola anggota, status kas periode aktif, serta CRUD mutasi tabungan anggota.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="resetPeriodPaidStatuses()" class="px-3.5 py-2 rounded-xl theme-subtle border text-xs font-bold hover:opacity-90">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Reset Status Periode Baru
+                        </button>
+                        <button onclick="openMemberFormModal()" class="px-4 py-2 rounded-xl btn-accent text-xs font-bold shadow-sm">
+                            <i class="fa-solid fa-user-plus mr-1"></i> Tambah Anggota
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="relative sm:col-span-2">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 theme-muted text-xs"></i>
+                        <input type="text" id="mbr-search-input" oninput="renderMembersSection()" placeholder="Cari nama atau nomor telepon anggota..." class="w-full pl-9 pr-4 py-2.5 rounded-xl theme-input border text-xs sm:text-sm">
+                    </div>
+                    <select id="mbr-status-filter" onchange="renderMembersSection()" class="px-3.5 py-2.5 rounded-xl theme-input border text-xs sm:text-sm font-bold">
+                        <option value="ALL">Semua Status Kas</option>
+                        <option value="PAID">Sudah Bayar Kas</option>
+                        <option value="UNPAID">Belum Bayar Kas</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="members-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <!-- Riwayat Mutasi Tabungan Anggota (CRUD: Edit & Hapus otomatis perbarui saldo tabungan) -->
+            <div class="theme-card border rounded-2xl p-5 shadow-sm space-y-3">
+                <div class="border-b theme-border pb-3">
+                    <h3 class="font-extrabold text-base">Riwayat Mutasi Tabungan Anggota (Setor / Tarik / Potong Otomatis)</h3>
+                    <p class="text-xs theme-muted">Menghapus atau mengedit mutasi tabungan di bawah ini otomatis memperbarui saldo tabungan anggota & Dashboard.</p>
+                </div>
+                <div id="savings-mutations-list" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 4: KALKULATOR INTERAKTIF                                    -->
+        <!-- =============================================================== -->
+        <section id="tab-calculator" class="tab-view hidden space-y-6 animate-fade-slide">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-6 theme-card border rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b theme-border pb-3">
+                        <h2 class="text-lg font-extrabold flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-accent-dynamic"></i> Kalkulator Keuangan & Bagi Rata
+                        </h2>
+                        <button onclick="copyCalcToClipboard()" class="px-3 py-1.5 rounded-xl theme-subtle border text-xs font-bold hover:opacity-80">
+                            <i class="fa-regular fa-copy mr-1"></i> Salin
+                        </button>
+                    </div>
+
+                    <div class="theme-subtle border rounded-2xl p-4 text-right">
+                        <div id="calc-expression-label" class="text-xs theme-muted font-mono-num min-h-[18px]"></div>
+                        <input type="text" id="calc-main-display" value="0" readonly class="w-full bg-transparent text-right text-3xl font-extrabold font-mono-num focus:outline-none mt-1">
+                    </div>
+
+                    <div class="theme-subtle border rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span>Bagi rata hasil untuk <strong id="calc-member-count-label">0</strong> anggota aktif:</span>
+                        <strong id="calc-split-per-member" class="font-mono-num text-accent-dynamic text-sm">Rp 0</strong>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-2 font-mono-num text-sm font-extrabold">
+                        <button onclick="calcClearAll()" class="py-3.5 rounded-xl bg-rose-500/15 text-rose-600">C</button>
+                        <button onclick="calcDeleteChar()" class="py-3.5 rounded-xl theme-subtle border"><i class="fa-solid fa-delete-left"></i></button>
+                        <button onclick="calcAppend('%')" class="py-3.5 rounded-xl theme-subtle border">%</button>
+                        <button onclick="calcAppend('/')" class="py-3.5 rounded-xl badge-accent">÷</button>
+
+                        <button onclick="calcAppend('7')" class="py-3.5 rounded-xl theme-card border">7</button>
+                        <button onclick="calcAppend('8')" class="py-3.5 rounded-xl theme-card border">8</button>
+                        <button onclick="calcAppend('9')" class="py-3.5 rounded-xl theme-card border">9</button>
+                        <button onclick="calcAppend('*')" class="py-3.5 rounded-xl badge-accent">×</button>
+
+                        <button onclick="calcAppend('4')" class="py-3.5 rounded-xl theme-card border">4</button>
+                        <button onclick="calcAppend('5')" class="py-3.5 rounded-xl theme-card border">5</button>
+                        <button onclick="calcAppend('6')" class="py-3.5 rounded-xl theme-card border">6</button>
+                        <button onclick="calcAppend('-')" class="py-3.5 rounded-xl badge-accent">−</button>
+
+                        <button onclick="calcAppend('1')" class="py-3.5 rounded-xl theme-card border">1</button>
+                        <button onclick="calcAppend('2')" class="py-3.5 rounded-xl theme-card border">2</button>
+                        <button onclick="calcAppend('3')" class="py-3.5 rounded-xl theme-card border">3</button>
+                        <button onclick="calcAppend('+')" class="py-3.5 rounded-xl badge-accent">+</button>
+
+                        <button onclick="calcAppend('0')" class="py-3.5 rounded-xl theme-card border">0</button>
+                        <button onclick="calcAppend('000')" class="py-3.5 rounded-xl theme-card border">000</button>
+                        <button onclick="calcAppend('.')" class="py-3.5 rounded-xl theme-card border">.</button>
+                        <button onclick="calcEvaluate()" class="py-3.5 rounded-xl btn-accent shadow-sm">=</button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 theme-card border rounded-2xl p-5 sm:p-6 shadow-sm space-y-4 h-fit">
+                    <h3 class="text-base font-extrabold border-b theme-border pb-3">Gunakan Hasil Kalkulator ke Mutasi Pembayaran</h3>
+                    <p class="text-xs theme-muted leading-relaxed">
+                        Kirim hasil perhitungan kalkulator langsung ke form input mutasi di Dashboard.
+                    </p>
+                    <div class="space-y-3">
+                        <button type="button" onclick="sendCalcToPayment('KAS_MASUK', 'TOTAL')" class="w-full py-3.5 px-4 rounded-2xl btn-accent font-bold text-xs sm:text-sm shadow-sm flex items-center justify-between">
+                            <span><i class="fa-solid fa-arrow-right-to-bracket mr-2"></i> Jadikan Kas Masuk (Hasil Total)</span>
+                            <span id="calc-btn-total-preview" class="font-mono-num">Rp 0</span>
+                        </button>
+                        <button type="button" onclick="sendCalcToPayment('KAS_MASUK', 'SPLIT')" class="w-full py-3.5 px-4 rounded-2xl theme-subtle border font-bold text-xs sm:text-sm flex items-center justify-between hover:opacity-90">
+                            <span><i class="fa-solid fa-users-rays mr-2 text-accent-dynamic"></i> Jadikan Kas Masuk (Bagi Rata)</span>
+                            <span id="calc-btn-split-preview" class="font-mono-num text-accent-dynamic">Rp 0</span>
+                        </button>
+                        <button type="button" onclick="sendCalcToPayment('KAS_KELUAR', 'TOTAL')" class="w-full py-3.5 px-4 rounded-2xl theme-subtle border font-bold text-xs sm:text-sm flex items-center justify-between hover:opacity-90">
+                            <span><i class="fa-solid fa-money-bill-wave mr-2 text-rose-500"></i> Jadikan Kas Keluar (Hasil Total)</span>
+                            <span id="calc-btn-out-preview" class="font-mono-num">Rp 0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 5: PENGATURAN, TEMA, FONT, CLOUD & RESET DATA JADI NOL      -->
+        <!-- =============================================================== -->
+        <section id="tab-settings" class="tab-view hidden space-y-6 animate-fade-slide">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- 7 Tema Warna Elegan -->
+                    <div class="theme-card border rounded-2xl p-5 shadow-sm space-y-4">
+                        <h3 class="text-base font-extrabold flex items-center gap-2 border-b theme-border pb-3">
+                            <i class="fa-solid fa-palette text-accent-dynamic"></i> Pilihan 7 Tema Warna Elegan
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="theme-cards-selector"></div>
+                    </div>
+
+                    <!-- 10 Google Fonts -->
+                    <div class="theme-card border rounded-2xl p-5 shadow-sm space-y-4">
+                        <h3 class="text-base font-extrabold flex items-center gap-2 border-b theme-border pb-3">
+                            <i class="fa-solid fa-font text-accent-dynamic"></i> Pilihan 10 Tipografi Google Fonts
+                        </h3>
+                        <select id="settings-font-select" onchange="changeAppFont(this.value)" class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm font-bold">
+                            <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Modern Geometric)</option>
+                            <option value="'Inter', sans-serif">Inter (Clean UI Standard)</option>
+                            <option value="'Poppins', sans-serif">Poppins (Friendly Rounded)</option>
+                            <option value="'DM Sans', sans-serif">DM Sans (Minimalist Crisp)</option>
+                            <option value="'Playfair Display', serif">Playfair Display (Luxury Serif)</option>
+                            <option value="'Montserrat', sans-serif">Montserrat (Bold Contemporary)</option>
+                            <option value="'Lora', serif">Lora (Editorial Serif)</option>
+                            <option value="'Outfit', sans-serif">Outfit (Modern Display)</option>
+                            <option value="'Roboto Mono', monospace">Roboto Mono (Financial Monospace)</option>
+                            <option value="'Space Grotesk', sans-serif">Space Grotesk (Tech Editorial)</option>
+                        </select>
+                    </div>
+
+                    <!-- Reset Data Jadi Nol -->
+                    <div class="theme-card border-2 border-rose-500/40 rounded-2xl p-5 shadow-sm space-y-3">
+                        <div class="flex items-center gap-2.5 text-rose-600">
+                            <div class="w-9 h-9 rounded-xl bg-rose-500/15 flex items-center justify-center"><i class="fa-solid fa-rotate-left"></i></div>
+                            <div>
+                                <h3 class="text-base font-extrabold">Reset Semua Data Jadi Nol</h3>
+                                <p class="text-[11px] theme-muted">Mulai pembukuan periode baru dari nol bersih dengan 2 pilihan aman.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openResetZeroModal()" class="w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rotate-left"></i> Reset Data Jadi Nol
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- Identitas & Parameter -->
+                    <form onsubmit="saveCommunitySettings(event)" class="theme-card border rounded-2xl p-5 shadow-sm space-y-4">
+                        <h3 class="text-base font-extrabold flex items-center gap-2 border-b theme-border pb-3">
+                            <i class="fa-solid fa-building-columns text-accent-dynamic"></i> Identitas Komunitas, Mata Uang & Setoran
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-bold theme-muted mb-1">Nama Komunitas</label>
+                                <input type="text" id="set-community-name" required class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold theme-muted mb-1">Ikon Logo</label>
+                                <select id="set-community-icon" class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm font-bold">
+                                    <option value="fa-moon">Bulan (Malam Kamis)</option>
+                                    <option value="fa-mosque">Masjid / Majelis</option>
+                                    <option value="fa-hand-holding-heart">Komunitas Sosial</option>
+                                    <option value="fa-coins">Koin Kas & Arisan</option>
+                                    <option value="fa-vault">Brankas Tabungan</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold theme-muted mb-1">Target Penyetoran</label>
+                                <input type="number" id="set-target-setoran" min="1" required class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm font-bold font-mono-num">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold theme-muted mb-1">Iuran Wajib per Anggota</label>
+                                <input type="number" id="set-iuran-anggota" min="1" required class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm font-bold font-mono-num">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold theme-muted mb-1">Mata Uang (12 Pilihan)</label>
+                                <select id="set-currency-code" class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm font-bold">
+                                    <option value="IDR">IDR - Rupiah Indonesia (Rp)</option>
+                                    <option value="USD">USD - Dolar Amerika ($)</option>
+                                    <option value="EUR">EUR - Euro Eropa (€)</option>
+                                    <option value="GBP">GBP - Poundsterling Inggris (£)</option>
+                                    <option value="JPY">JPY - Yen Jepang (¥)</option>
+                                    <option value="SGD">SGD - Dolar Singapura (S$)</option>
+                                    <option value="MYR">MYR - Ringgit Malaysia (RM)</option>
+                                    <option value="AUD">AUD - Dolar Australia (A$)</option>
+                                    <option value="KRW">KRW - Won Korea Selatan (₩)</option>
+                                    <option value="SAR">SAR - Riyal Arab Saudi (SAR)</option>
+                                    <option value="CAD">CAD - Dolar Kanada (C$)</option>
+                                    <option value="CHF">CHF - Franc Swiss (CHF)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold theme-muted mb-1">Jadwal Penyetoran Terdekat</label>
+                                <input type="date" id="set-next-schedule" required class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm font-bold">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-xl btn-accent font-bold text-sm shadow-sm">Simpan Pengaturan</button>
+                    </form>
+
+                    <!-- Google Drive Sync & Backup -->
+                    <div class="theme-card border rounded-2xl p-5 shadow-sm space-y-4">
+                        <h3 class="text-base font-extrabold flex items-center gap-2 border-b theme-border pb-3">
+                            <i class="fa-brands fa-google-drive text-accent-dynamic"></i> Google OAuth 2.0 & Cadangan Data
+                        </h3>
+                        <div class="theme-subtle border rounded-xl p-3.5 space-y-2 text-xs">
+                            <div class="flex justify-between"><span class="theme-muted">Status Sesi:</span><strong id="settings-oauth-user">Mode Lokal</strong></div>
+                            <div class="flex justify-between"><span class="theme-muted">Sinkron Terakhir:</span><strong id="settings-last-sync">-</strong></div>
+                            <label class="flex items-center gap-2 pt-1 cursor-pointer">
+                                <input type="checkbox" id="settings-autologin-toggle" onchange="toggleAutoLoginPreference(this.checked)" class="w-4 h-4 rounded">
+                                <span class="font-bold">Login Otomatis Aktif</span>
+                            </label>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="triggerGoogleOAuthLogin(false)" class="px-3.5 py-2 rounded-xl btn-accent text-xs font-bold"><i class="fa-brands fa-google mr-1"></i> Hubungkan OAuth</button>
+                            <button type="button" onclick="syncToGoogleDrive(false)" class="px-3.5 py-2 rounded-xl theme-subtle border text-xs font-bold">Simpan ke Drive</button>
+                            <button type="button" onclick="loadFromGoogleDrive(false)" class="px-3.5 py-2 rounded-xl theme-subtle border text-xs font-bold">Muat dari Drive</button>
+                            <button type="button" onclick="downloadJsonBackup()" class="px-3.5 py-2 rounded-xl theme-subtle border text-xs font-bold">Backup JSON</button>
+                            <label class="px-3.5 py-2 rounded-xl theme-subtle border text-xs font-bold cursor-pointer">
+                                Restore JSON <input type="file" accept=".json" onchange="restoreJsonBackup(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mobile Bottom Bar -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 theme-header backdrop-blur-md border-t grid grid-cols-5 h-16">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-mobile flex flex-col items-center justify-center gap-1 text-[10px] font-bold">
+            <i class="fa-solid fa-chart-pie text-sm"></i><span>Mutasi</span>
+        </button>
+        <button onclick="switchTab('calendar')" data-tab="calendar" class="nav-mobile flex flex-col items-center justify-center gap-1 text-[10px] font-bold">
+            <i class="fa-solid fa-calendar-check text-sm"></i><span>Setoran</span>
+        </button>
+        <button onclick="switchTab('members')" data-tab="members" class="nav-mobile flex flex-col items-center justify-center gap-1 text-[10px] font-bold">
+            <i class="fa-solid fa-users text-sm"></i><span>Anggota</span>
+        </button>
+        <button onclick="switchTab('calculator')" data-tab="calculator" class="nav-mobile flex flex-col items-center justify-center gap-1 text-[10px] font-bold">
+            <i class="fa-solid fa-calculator text-sm"></i><span>Hitung</span>
+        </button>
+        <button onclick="switchTab('settings')" data-tab="settings" class="nav-mobile flex flex-col items-center justify-center gap-1 text-[10px] font-bold">
+            <i class="fa-solid fa-sliders text-sm"></i><span>Atur</span>
+        </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- MODALS                                                              -->
+    <!-- =================================================================== -->
+    <!-- Modal Reset Data Jadi Nol -->
+    <div id="modal-reset-zero" class="fixed inset-0 z-[100] hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="theme-card border-2 border-rose-500/40 rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-4 my-auto animate-fade-slide">
+            <div class="flex items-start justify-between gap-3 border-b theme-border pb-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-600 flex items-center justify-center text-xl"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-rose-600">Reset Data Jadi Nol</h3>
+                        <p class="text-xs theme-muted">Pilih mode pembersihan data ke angka 0 di bawah ini.</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-reset-zero')" class="w-8 h-8 rounded-xl theme-subtle border flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <label class="block p-4 rounded-2xl theme-subtle border-2 cursor-pointer has-[:checked]:border-rose-500">
+                    <div class="flex items-start gap-3">
+                        <input type="radio" name="reset_zero_mode" value="KEEP_MEMBERS" checked class="mt-0.5 w-4 h-4 accent-rose-600">
+                        <div>
+                            <strong class="text-sm block">(a) Nol-kan Saldo & Semua Mutasi (Pertahankan Anggota)</strong>
+                            <p class="theme-muted mt-1">Mengubah saldo tabungan seluruh anggota (<strong id="reset-preview-member-count">0</strong> orang) menjadi 0, status jadi Belum Bayar, dan menghapus semua mutasi pembayaran ke 0.</p>
+                        </div>
+                    </div>
+                </label>
+
+                <label class="block p-4 rounded-2xl theme-subtle border-2 cursor-pointer has-[:checked]:border-rose-600">
+                    <div class="flex items-start gap-3">
+                        <input type="radio" name="reset_zero_mode" value="FULL_WIPE" class="mt-0.5 w-4 h-4 accent-rose-600">
+                        <div>
+                            <strong class="text-sm block text-rose-600">(b) Reset Total Semua Data Jadi Nol</strong>
+                            <p class="theme-muted mt-1">Menghapus seluruh anggota, mutasi pembayaran, mutasi tabungan, dan jadwal penyetoran sehingga semua kembali ke 0 bersih.</p>
+                        </div>
+                    </div>
+                </label>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t theme-border">
+                <button type="button" onclick="closeModal('modal-reset-zero')" class="px-4 py-2 rounded-xl theme-subtle border text-xs font-bold">Batal</button>
+                <button type="button" onclick="executeResetDataToZero()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md">Reset Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Eksekusi Penyetoran -->
+    <div id="modal-settlement" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="theme-card border rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 my-auto animate-fade-slide">
+            <div class="flex items-center justify-between border-b theme-border pb-3">
+                <div>
+                    <h3 class="text-lg font-extrabold">Proses Penyetoran & Potong Tabungan Otomatis</h3>
+                    <p class="text-xs theme-muted">Penyetoran diambil dari Kas Terkumpul. Jika kurang, tabungan anggota belum bayar dipotong otomatis.</p>
+                </div>
+                <button onclick="closeModal('modal-settlement')" class="w-8 h-8 rounded-xl theme-subtle border flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-bold theme-muted mb-1">Tanggal Penyetoran</label>
+                    <input type="date" id="settle-date-input" onchange="renderSettlementSimulationPreview()" class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold theme-muted mb-1">Target Nominal Penyetoran</label>
+                    <input type="number" id="settle-target-input" min="1" oninput="renderSettlementSimulationPreview()" class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm font-extrabold font-mono-num">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold theme-muted mb-1">Keterangan Penyetoran</label>
+                <input type="text" id="settle-note-input" class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm">
+            </div>
+
+            <div id="settle-preview-container" class="space-y-3"></div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t theme-border">
+                <button type="button" onclick="closeModal('modal-settlement')" class="px-4 py-2 rounded-xl theme-subtle border text-xs font-bold">Batal</button>
+                <button type="button" onclick="executeSettlementNow()" class="px-5 py-2.5 rounded-xl btn-accent text-xs sm:text-sm font-bold shadow-md">Proses Penyetoran</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Anggota -->
+    <div id="modal-member-form" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="theme-card border rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b theme-border pb-3">
+                <h3 id="mbr-modal-heading" class="text-base font-extrabold">Tambah Anggota</h3>
+                <button onclick="closeModal('modal-member-form')" class="w-8 h-8 rounded-xl theme-subtle border flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveMemberRecord(event)" class="space-y-3.5">
+                <input type="hidden" id="mbr-edit-id">
+                <div>
+                    <label class="block text-xs font-bold theme-muted mb-1">Nama Lengkap</label>
+                    <input type="text" id="mbr-name-input" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold theme-muted mb-1">Nomor Telepon</label>
+                    <input type="text" id="mbr-phone-input" class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold theme-muted mb-1">Saldo Tabungan</label>
+                        <input type="number" id="mbr-savings-input" min="0" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm font-extrabold font-mono-num">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold theme-muted mb-1">Status Kas Periode Ini</label>
+                        <select id="mbr-paid-select" class="w-full px-3 py-2.5 rounded-xl theme-input border text-sm font-bold">
+                            <option value="false">Belum Bayar</option>
+                            <option value="true">Sudah Bayar</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-member-form')" class="px-4 py-2 rounded-xl theme-subtle border text-xs font-bold">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl btn-accent text-xs font-bold">Simpan Anggota</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Setor / Tarik Tabungan -->
+    <div id="modal-savings-tx" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="theme-card border rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b theme-border pb-3">
+                <div>
+                    <h3 class="text-base font-extrabold">Mutasi Tabungan Anggota</h3>
+                    <p id="sav-modal-member-info" class="text-xs theme-muted">-</p>
+                </div>
+                <button onclick="closeModal('modal-savings-tx')" class="w-8 h-8 rounded-xl theme-subtle border flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="submitSavingsTx(event)" class="space-y-3.5">
+                <input type="hidden" id="sav-tx-member-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold theme-muted mb-1">Jenis Mutasi</label>
+                        <select id="sav-tx-type" class="w-full px-3 py-2.5 rounded-xl theme-input border text-sm font-bold">
+                            <option value="TOPUP">Setor Tabungan (+)</option>
+                            <option value="WITHDRAW">Tarik Tabungan (-)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold theme-muted mb-1">Nominal</label>
+                        <input type="number" id="sav-tx-amount" min="1" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm font-extrabold font-mono-num">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold theme-muted mb-1">Keterangan</label>
+                    <input type="text" id="sav-tx-note" required placeholder="Setoran tabungan anggota" class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-savings-tx')" class="px-4 py-2 rounded-xl theme-subtle border text-xs font-bold">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl btn-accent text-xs font-bold">Simpan Mutasi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Generic -->
+    <div id="modal-confirm-dialog" class="fixed inset-0 z-[110] hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="theme-card border rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-600 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+                <h3 id="confirm-dlg-title" class="text-base font-extrabold">Konfirmasi</h3>
+                <p id="confirm-dlg-msg" class="text-xs theme-muted mt-1 leading-relaxed">-</p>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeModal('modal-confirm-dialog')" class="px-4 py-2 rounded-xl theme-subtle border text-xs font-bold">Batal</button>
+                <button type="button" id="confirm-dlg-ok" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Ya, Hapus & Kurangi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- JAVASCRIPT CORE APPLICATION                                         -->
+    <!-- =================================================================== -->
+    <script>
+        window.PERMANENT_GDRIVE_CLIENT_ID = "870684493071-lil664fk9p6vbm7vicfvnfa5e10mvc47.apps.googleusercontent.com";
+        const GDRIVE_SCOPES = "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile";
+        const GDRIVE_DB_FILENAME = "malam_kamis_iuran_db.json";
+        const LOCAL_DB_KEY = "malam_kamis_iuran_db_v4";
+        const OAUTH_SESSION_KEY = "malam_kamis_oauth_session_v4";
+
+        let googleTokenClient = null;
+        let gdriveAccessToken = null;
+        let gdriveFileId = null;
+
+        let oauthSession = {
+            autoLoginEnabled: true,
+            mode: 'NONE',
+            userEmail: '',
+            userName: '',
+            lastSync: ''
+        };
+
+        const CURRENCIES = {
+            IDR: { symbol: 'Rp', locale: 'id-ID', decimals: 0 },
+            USD: { symbol: '$', locale: 'en-US', decimals: 2 },
+            EUR: { symbol: '€', locale: 'de-DE', decimals: 2 },
+            GBP: { symbol: '£', locale: 'en-GB', decimals: 2 },
+            JPY: { symbol: '¥', locale: 'ja-JP', decimals: 0 },
+            SGD: { symbol: 'S$', locale: 'en-SG', decimals: 2 },
+            MYR: { symbol: 'RM', locale: 'ms-MY', decimals: 2 },
+            AUD: { symbol: 'A$', locale: 'en-AU', decimals: 2 },
+            KRW: { symbol: '₩', locale: 'ko-KR', decimals: 0 },
+            SAR: { symbol: 'SAR', locale: 'ar-SA', decimals: 2 },
+            CAD: { symbol: 'C$', locale: 'en-CA', decimals: 2 },
+            CHF: { symbol: 'CHF', locale: 'de-CH', decimals: 2 }
+        };
+
+        const ELEGANT_THEMES = [
+            { id: 'mint-emerald', name: 'Mint Emerald', swatch: '#059669', accent2: '#d1fae5' },
+            { id: 'sky-cerah', name: 'Sky Cerah', swatch: '#0284c7', accent2: '#e0f2fe' },
+            { id: 'putih-bersih', name: 'Putih Bersih', swatch: '#1e293b', accent2: '#f1f5f9' },
+            { id: 'warm-cream', name: 'Warm Cream', swatch: '#b45309', accent2: '#fef3c7' },
+            { id: 'soft-lavender', name: 'Soft Lavender', swatch: '#7c3aed', accent2: '#ede9fe' },
+            { id: 'silver-metalik', name: 'Silver Metalik', swatch: '#475569', accent2: '#e2e8f0' },
+            { id: 'abu-gelap', name: 'Abu-Abu Gelap', swatch: '#1a1e26', accent2: '#10b981' }
+        ];
+
+        const DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const MONTHS_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+        function todayISO() {
+            const d = new Date();
+            return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        }
+
+        function nextThursdayISO() {
+            const d = new Date();
+            const diff = (4 - d.getDay() + 7) % 7;
+            d.setDate(d.getDate() + diff);
+            return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        }
+
+        function buildDefaultDB() {
+            const tdy = todayISO();
+            const thu = nextThursdayISO();
+            return {
+                settings: {
+                    appName: 'Malam Kamis Iuran',
+                    logoIcon: 'fa-moon',
+                    theme: 'mint-emerald',
+                    fontFamily: "'Plus Jakarta Sans', sans-serif",
+                    currency: 'IDR',
+                    targetSetoran: 200000,
+                    memberFee: 25000,
+                    nextScheduleDate: thu,
+                    periodNumber: 2
+                },
+                kasTerkumpul: 125000,
+                nextSetorAllocation: 0,
+                members: [
+                    { id: 'm1', name: 'Ahmad Fauzi', phone: '0812-3456-7801', savings: 150000, hasPaidCurrent: true, paidViaSavings: false },
+                    { id: 'm2', name: 'Budi Santoso', phone: '0812-3456-7802', savings: 120000, hasPaidCurrent: true, paidViaSavings: false },
+                    { id: 'm3', name: 'Citra Lestari', phone: '0812-3456-7803', savings: 200000, hasPaidCurrent: true, paidViaSavings: false },
+                    { id: 'm4', name: 'Dimas Pratama', phone: '0812-3456-7804', savings: 90000, hasPaidCurrent: true, paidViaSavings: false },
+                    { id: 'm5', name: 'Eko Wijaya', phone: '0812-3456-7805', savings: 85000, hasPaidCurrent: true, paidViaSavings: false },
+                    { id: 'm6', name: 'Fajar Nugroho', phone: '0812-3456-7806', savings: 110000, hasPaidCurrent: false, paidViaSavings: false },
+                    { id: 'm7', name: 'Gita Permata', phone: '0812-3456-7807', savings: 65000, hasPaidCurrent: false, paidViaSavings: false },
+                    { id: 'm8', name: 'Hendra Saputra', phone: '0812-3456-7808', savings: 15000, hasPaidCurrent: false, paidViaSavings: false }
+                ],
+                schedules: [
+                    { id: 'sch_1', date: thu, title: 'Penyetoran Kas Malam Kamis Periode #2', targetAmount: 200000, autoDeduct: true }
+                ],
+                settlements: [
+                    {
+                        id: 'stl_init_1',
+                        date: '2026-11-26',
+                        period: 1,
+                        targetAmount: 200000,
+                        kasUsed: 200000,
+                        shortfall: 0,
+                        totalSavingsDeducted: 0,
+                        note: 'Penyetoran Kas Malam Kamis Periode #1 (Lunas Penuh dari Kas)',
+                        deductions: []
+                    }
+                ],
+                transactions: [
+                    { id: 'tx_1', date: tdy, category: 'KAS_MASUK', memberId: 'm1', memberName: 'Ahmad Fauzi', amount: 25000, note: 'Iuran Kas Malam Kamis Periode #2', type: 'IN', period: 2 },
+                    { id: 'tx_2', date: tdy, category: 'KAS_MASUK', memberId: 'm2', memberName: 'Budi Santoso', amount: 25000, note: 'Iuran Kas Malam Kamis Periode #2', type: 'IN', period: 2 },
+                    { id: 'tx_3', date: tdy, category: 'KAS_MASUK', memberId: 'm3', memberName: 'Citra Lestari', amount: 25000, note: 'Iuran Kas Malam Kamis Periode #2', type: 'IN', period: 2 },
+                    { id: 'tx_4', date: tdy, category: 'KAS_MASUK', memberId: 'm4', memberName: 'Dimas Pratama', amount: 25000, note: 'Iuran Kas Malam Kamis Periode #2', type: 'IN', period: 2 },
+                    { id: 'tx_5', date: tdy, category: 'KAS_MASUK', memberId: 'm5', memberName: 'Eko Wijaya', amount: 25000, note: 'Iuran Kas Malam Kamis Periode #2', type: 'IN', period: 2 },
+                    { id: 'tx_0', date: '2026-11-26', category: 'PENYETORAN', memberId: '', memberName: 'Bendahara Komunitas', amount: 200000, note: 'Penyetoran Kas Malam Kamis Periode #1', type: 'OUT', settlementId: 'stl_init_1' }
+                ]
+            };
+        }
+
+        let db = buildDefaultDB();
+        let selectedTxIds = new Set();
+        let nominalMode = 'MANUAL';
+        let calcExpression = '';
+        let calcLastValue = 0;
+        let calYear = new Date().getFullYear();
+        let calMonth = new Date().getMonth();
+        let calSelectedDate = todayISO();
+
+        // =====================================================================
+        // INITIALIZATION
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadLocalDB();
+            loadOAuthSession();
+            applyAppearance();
+            renderThemeCards();
+            calSelectedDate = db.settings.nextScheduleDate || todayISO();
+            document.getElementById('tx-form-date').value = todayISO();
+
+            initGoogleIdentityServices();
+
+            if (oauthSession.autoLoginEnabled && (oauthSession.mode === 'OAUTH' || oauthSession.mode === 'LOCAL')) {
+                document.getElementById('login-modal').classList.add('hidden');
+                if (oauthSession.mode === 'OAUTH') {
+                    setTimeout(() => triggerGoogleOAuthLogin(true), 800);
+                }
+            } else {
+                document.getElementById('login-modal').classList.remove('hidden');
+            }
+
+            switchTab('dashboard');
+            renderEverything();
+        });
+
+        function loadLocalDB() {
+            try {
+                const raw = localStorage.getItem(LOCAL_DB_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    const def = buildDefaultDB();
+                    db = {
+                        ...def,
+                        ...parsed,
+                        settings: { ...def.settings, ...(parsed.settings || {}) },
+                        members: Array.isArray(parsed.members) ? parsed.members : def.members,
+                        schedules: Array.isArray(parsed.schedules) ? parsed.schedules : def.schedules,
+                        settlements: Array.isArray(parsed.settlements) ? parsed.settlements : def.settlements,
+                        transactions: Array.isArray(parsed.transactions) ? parsed.transactions : def.transactions
+                    };
+                }
+            } catch (e) {}
+        }
+
+        function saveDB(triggerCloudSync = true) {
+            try {
+                localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(db));
+            } catch (e) {}
+            renderEverything();
+            if (triggerCloudSync && oauthSession.mode === 'OAUTH' && gdriveAccessToken) {
+                syncToGoogleDrive(true);
+            }
+        }
+
+        // =====================================================================
+        // INTI CRUD MUTASI PEMBAYARAN & PENGURANGAN SALDO OTOMATIS DI DASHBOARD
+        // =====================================================================
+        function rollbackMutationEffect(tx) {
+            if (!tx) return;
+            const amt = Number(tx.amount) || 0;
+
+            if (tx.category === 'KAS_MASUK') {
+                // Kurangi Kas Terkumpul (otomatis berkurang di Dashboard)
+                db.kasTerkumpul = Math.max(0, (Number(db.kasTerkumpul) || 0) - amt);
+
+                // Jika terkait anggota pada periode aktif, kembalikan status menjadi Belum Bayar jika tidak ada mutasi lain
+                if (tx.memberId) {
+                    const mbr = db.members.find(m => m.id === tx.memberId);
+                    if (mbr) {
+                        const stillHasOtherActivePayment = db.transactions.some(other =>
+                            other.id !== tx.id &&
+                            other.category === 'KAS_MASUK' &&
+                            other.memberId === tx.memberId &&
+                            (other.period === undefined || other.period === db.settings.periodNumber)
+                        );
+                        if (!stillHasOtherActivePayment) {
+                            mbr.hasPaidCurrent = false;
+                            mbr.paidViaSavings = false;
+                        }
+                    }
+                }
+            } else if (tx.category === 'PEMASUKAN_LAIN') {
+                db.kasTerkumpul = Math.max(0, (Number(db.kasTerkumpul) || 0) - amt);
+            } else if (tx.category === 'KAS_KELUAR') {
+                db.kasTerkumpul = (Number(db.kasTerkumpul) || 0) + amt;
+            } else if (tx.category === 'PENYETORAN') {
+                db.kasTerkumpul = (Number(db.kasTerkumpul) || 0) + amt;
+                if (tx.settlementId) {
+                    const stl = db.settlements.find(s => s.id === tx.settlementId);
+                    if (stl) {
+                        (stl.deductions || []).forEach(d => {
+                            if (d.deductedAmount > 0) {
+                                db.kasTerkumpul = Math.max(0, db.kasTerkumpul - d.deductedAmount);
+                                const m = db.members.find(x => x.id === d.memberId);
+                                if (m) m.savings = (Number(m.savings) || 0) + d.deductedAmount;
+                            }
+                        });
+                        db.settlements = db.settlements.filter(s => s.id !== tx.settlementId);
+                    }
+                }
+            } else if (tx.category === 'POTONG_TABUNGAN') {
+                const m = db.members.find(x => x.id === tx.memberId);
+                if (tx.savingsDirection === 'TOPUP') {
+                    if (m) m.savings = Math.max(0, (Number(m.savings) || 0) - amt);
+                } else {
+                    // Kembalikan tabungan anggota yang terpotong & kurangi kas alokasi setoran
+                    if (m) {
+                        m.savings = (Number(m.savings) || 0) + amt;
+                        m.paidViaSavings = false;
+                    }
+                    if (tx.allocatedToKas) {
+                        db.kasTerkumpul = Math.max(0, (Number(db.kasTerkumpul) || 0) - amt);
+                        db.nextSetorAllocation = Math.max(0, (Number(db.nextSetorAllocation) || 0) - amt);
+                    }
+                }
+            }
+        }
+
+        function applyMutationEffect(tx) {
+            const amt = Number(tx.amount) || 0;
+            if (tx.category === 'KAS_MASUK') {
+                db.kasTerkumpul = (Number(db.kasTerkumpul) || 0) + amt;
+                if (tx.memberId) {
+                    const mbr = db.members.find(m => m.id === tx.memberId);
+                    if (mbr) {
+                        mbr.hasPaidCurrent = true;
+                        mbr.paidViaSavings = false;
+                    }
+                }
+            } else if (tx.category === 'PEMASUKAN_LAIN') {
+                db.kasTerkumpul = (Number(db.kasTerkumpul) || 0) + amt;
+            } else if (tx.category === 'KAS_KELUAR') {
+                db.kasTerkumpul = Math.max(0, (Number(db.kasTerkumpul) || 0) - amt);
+            }
+        }
+
+        function submitPaymentForm(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-tx-id').value;
+            const category = document.getElementById('tx-form-category').value;
+            const date = document.getElementById('tx-form-date').value || todayISO();
+            const amount = parseFloat(document.getElementById('tx-form-amount').value) || 0;
+            const note = document.getElementById('tx-form-note').value.trim();
+
+            if (amount <= 0) {
+                showToast('Nominal pembayaran harus lebih dari 0', 'error');
+                return;
+            }
+
+            let memberId = '';
+            let memberName = '';
+            if (category === 'KAS_MASUK') {
+                memberId = document.getElementById('tx-form-member').value;
+                const mbr = db.members.find(m => m.id === memberId);
+                if (!mbr) {
+                    showToast('Silakan pilih atau tambahkan anggota terlebih dahulu.', 'warning');
+                    return;
+                }
+                memberName = mbr.name;
+            } else {
+                memberName = document.getElementById('tx-form-party').value.trim() || (category === 'KAS_KELUAR' ? 'Pengeluaran Komunitas' : 'Pemasukan Umum');
+            }
+
+            const type = category === 'KAS_KELUAR' ? 'OUT' : 'IN';
+
+            if (editId) {
+                const idx = db.transactions.findIndex(t => t.id === editId);
+                if (idx >= 0) {
+                    const oldTx = db.transactions[idx];
+                    // 1. Batalkan efek mutasi lama terlebih dahulu
+                    rollbackMutationEffect(oldTx);
+                    // 2. Perbarui data mutasi
+                    const updatedTx = {
+                        ...oldTx,
+                        category,
+                        date,
+                        memberId,
+                        memberName,
+                        amount,
+                        note,
+                        type,
+                        period: db.settings.periodNumber
+                    };
+                    db.transactions[idx] = updatedTx;
+                    // 3. Terapkan efek mutasi baru ke Dashboard
+                    applyMutationEffect(updatedTx);
+                }
+                showToast(`Mutasi pembayaran diperbarui (${formatMoney(amount)}) dan Dashboard dikalkulasi ulang!`);
+            } else {
+                const newTx = {
+                    id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+                    date,
+                    category,
+                    memberId,
+                    memberName,
+                    amount,
+                    note,
+                    type,
+                    period: db.settings.periodNumber
+                };
+                db.transactions.unshift(newTx);
+                applyMutationEffect(newTx);
+                showToast(`Mutasi ${formatMoney(amount)} berhasil ditambahkan ke Dashboard!`);
+            }
+
+            resetTxForm();
+            saveDB();
+        }
+
+        function editTransactionRow(txId) {
+            const tx = db.transactions.find(t => t.id === txId);
+            if (!tx) return;
+
+            switchTab('dashboard');
+            document.getElementById('edit-tx-id').value = tx.id;
+            document.getElementById('form-tx-heading').textContent = 'Edit Mutasi Pembayaran & Kas';
+            document.getElementById('edit-mode-badge').classList.remove('hidden');
+            document.getElementById('btn-cancel-edit-tx').classList.remove('hidden');
+            document.getElementById('btn-submit-tx').innerHTML = `<i class="fa-solid fa-check"></i> Perbarui Mutasi`;
+
+            const validCats = ['KAS_MASUK', 'PEMASUKAN_LAIN', 'KAS_KELUAR'];
+            document.getElementById('tx-form-category').value = validCats.includes(tx.category)
+                ? tx.category
+                : (tx.type === 'IN' ? 'PEMASUKAN_LAIN' : 'KAS_KELUAR');
+            onTxCategoryChange();
+
+            if (tx.category === 'KAS_MASUK' && tx.memberId) {
+                document.getElementById('tx-form-member').value = tx.memberId;
+            } else {
+                document.getElementById('tx-form-party').value = tx.memberName;
+            }
+
+            document.getElementById('tx-form-date').value = tx.date;
+            setNominalMode('MANUAL');
+            document.getElementById('tx-form-amount').value = tx.amount;
+            document.getElementById('tx-form-note').value = tx.note;
+
+            document.getElementById('payment-form-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetTxForm() {
+            document.getElementById('edit-tx-id').value = '';
+            document.getElementById('form-tx-heading').textContent = 'Input Mutasi Pembayaran & Kas';
+            document.getElementById('edit-mode-badge').classList.add('hidden');
+            document.getElementById('btn-cancel-edit-tx').classList.add('hidden');
+            document.getElementById('btn-submit-tx').innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Simpan Mutasi`;
+            document.getElementById('tx-form-date').value = todayISO();
+            document.getElementById('tx-form-amount').value = '';
+            document.getElementById('tx-form-party').value = '';
+            document.getElementById('tx-form-note').value = '';
+        }
+
+        function deleteTransactionRow(txId) {
+            const tx = db.transactions.find(t => t.id === txId);
+            if (!tx) return;
+
+            const impactNote = (tx.category === 'KAS_MASUK' || tx.category === 'PEMASUKAN_LAIN')
+                ? `Saldo Kas Terkumpul & Kas Masuk di Dashboard akan otomatis berkurang sebesar ${formatMoney(tx.amount)}${tx.memberName ? ` dan status "${tx.memberName}" dikembalikan ke Belum Bayar` : ''}.`
+                : `Saldo Kas / Tabungan di Dashboard akan otomatis disesuaikan kembali sebesar ${formatMoney(tx.amount)}.`;
+
+            openConfirmDialog(
+                'Hapus Mutasi Pembayaran?',
+                `Hapus mutasi "${tx.note}" (${formatMoney(tx.amount)})? ${impactNote}`,
+                () => {
+                    // Hapus dari array terlebih dahulu agar pengecekan status anggota akurat
+                    db.transactions = db.transactions.filter(t => t.id !== txId);
+                    selectedTxIds.delete(txId);
+
+                    // Kurangi / kembalikan saldo di Dashboard secara otomatis
+                    rollbackMutationEffect(tx);
+
+                    saveDB();
+                    if (tx.category === 'KAS_MASUK' || tx.category === 'PEMASUKAN_LAIN') {
+                        showToast(`Mutasi dihapus! Kas Terkumpul & Kas Masuk di Dashboard otomatis berkurang ${formatMoney(tx.amount)}.`, 'warning');
+                    } else {
+                        showToast(`Mutasi dihapus dan saldo Dashboard otomatis diperbarui (${formatMoney(tx.amount)}).`, 'info');
+                    }
+                }
+            );
+        }
+
+        function toggleSelectSingleMutation(txId, checked) {
+            if (checked) selectedTxIds.add(txId);
+            else selectedTxIds.delete(txId);
+            updateBulkDeleteButtonUI();
+        }
+
+        function toggleSelectAllMutations(checked) {
+            const visibleIds = getFilteredTransactions().map(t => t.id);
+            if (checked) {
+                visibleIds.forEach(id => selectedTxIds.add(id));
+            } else {
+                visibleIds.forEach(id => selectedTxIds.delete(id));
+            }
+            renderHistoryTable();
+        }
+
+        function updateBulkDeleteButtonUI() {
+            const btn = document.getElementById('btn-bulk-delete-tx');
+            const cnt = document.getElementById('selected-tx-count');
+            if (!btn || !cnt) return;
+            if (selectedTxIds.size > 0) {
+                btn.classList.remove('hidden');
+                cnt.textContent = selectedTxIds.size;
+            } else {
+                btn.classList.add('hidden');
+            }
+        }
+
+        function bulkDeleteSelectedMutations() {
+            if (selectedTxIds.size === 0) return;
+            const targets = db.transactions.filter(t => selectedTxIds.has(t.id));
+            const totalRemoved = targets.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+            openConfirmDialog(
+                `Hapus ${targets.length} Mutasi Terpilih?`,
+                `Seluruh ${targets.length} mutasi terpilih (total ${formatMoney(totalRemoved)}) akan dihapus dan saldo Dashboard akan otomatis berkurang/disesuaikan.`,
+                () => {
+                    db.transactions = db.transactions.filter(t => !selectedTxIds.has(t.id));
+                    targets.forEach(tx => rollbackMutationEffect(tx));
+                    selectedTxIds.clear();
+                    saveDB();
+                    showToast(`${targets.length} mutasi dihapus & saldo Dashboard otomatis dikurangi!`, 'warning');
+                }
+            );
+        }
+
+        function quickPayMember(memberId) {
+            const m = db.members.find(x => x.id === memberId);
+            if (!m) return;
+            const fee = Number(db.settings.memberFee) || 25000;
+            const newTx = {
+                id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+                date: todayISO(),
+                category: 'KAS_MASUK',
+                memberId: m.id,
+                memberName: m.name,
+                amount: fee,
+                note: `Iuran Kas Malam Kamis (${m.name}) - Periode #${db.settings.periodNumber}`,
+                type: 'IN',
+                period: db.settings.periodNumber
+            };
+            db.transactions.unshift(newTx);
+            applyMutationEffect(newTx);
+            saveDB();
+            showToast(`Kas masuk ${formatMoney(fee)} dari ${m.name} ditambahkan ke Dashboard!`);
+        }
+
+        function focusPaymentForm(category = 'KAS_MASUK') {
+            resetTxForm();
+            document.getElementById('tx-form-category').value = category;
+            onTxCategoryChange();
+            document.getElementById('tx-form-amount').value = db.settings.memberFee;
+            document.getElementById('tx-form-note').value = `Iuran Kas Malam Kamis Periode #${db.settings.periodNumber}`;
+            document.getElementById('payment-form-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // =====================================================================
+        // PENYETORAN DARI KAS TERKUMPUL & POTONG TABUNGAN OTOMATIS
+        // =====================================================================
+        function simulateSettlement(customTarget = null) {
+            const targetAmount = customTarget !== null ? Number(customTarget) : Number(db.settings.targetSetoran);
+            const memberFee = Number(db.settings.memberFee) || 25000;
+            const currentKas = Number(db.kasTerkumpul) || 0;
+
+            const isKasEnough = currentKas >= targetAmount;
+            const kasUsed = isKasEnough ? targetAmount : currentKas;
+            const shortfall = isKasEnough ? 0 : (targetAmount - currentKas);
+            const remainingKasAfterSetor = currentKas - kasUsed;
+
+            const unpaidMembers = db.members.filter(m => !m.hasPaidCurrent);
+            const deductions = [];
+            let totalSavingsDeducted = 0;
+
+            if (!isKasEnough && unpaidMembers.length > 0) {
+                unpaidMembers.forEach(m => {
+                    const prevSav = Number(m.savings) || 0;
+                    const deducted = Math.min(prevSav, memberFee);
+                    const remSav = prevSav - deducted;
+                    const arrears = memberFee - deducted;
+                    totalSavingsDeducted += deducted;
+                    deductions.push({
+                        memberId: m.id,
+                        memberName: m.name,
+                        previousSavings: prevSav,
+                        billAmount: memberFee,
+                        deductedAmount: deducted,
+                        remainingSavings: remSav,
+                        arrearsAmount: arrears
+                    });
+                });
+            }
+
+            return {
+                targetAmount,
+                memberFee,
+                currentKas,
+                isKasEnough,
+                kasUsed,
+                shortfall,
+                remainingKasAfterSetor,
+                unpaidCount: unpaidMembers.length,
+                deductions,
+                totalSavingsDeducted,
+                nextSetorKasFund: remainingKasAfterSetor + totalSavingsDeducted
+            };
+        }
+
+        function openSettlementModal(dateOverride = null) {
+            const dt = dateOverride || db.settings.nextScheduleDate || todayISO();
+            document.getElementById('settle-date-input').value = dt;
+            document.getElementById('settle-target-input').value = db.settings.targetSetoran;
+            document.getElementById('settle-note-input').value = `Penyetoran Kas Malam Kamis Periode #${db.settings.periodNumber}`;
+            renderSettlementSimulationPreview();
+            openModal('modal-settlement');
+        }
+
+        function renderSettlementSimulationPreview() {
+            const targetVal = parseFloat(document.getElementById('settle-target-input').value) || 0;
+            const sim = simulateSettlement(targetVal);
+            const box = document.getElementById('settle-preview-container');
+
+            if (sim.isKasEnough) {
+                box.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-2 text-xs">
+                        <div class="font-extrabold text-emerald-600 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check"></i> Kas Terkumpul Mencukupi Target Penyetoran
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 pt-1">
+                            <div class="theme-card border p-2.5 rounded-xl"><span class="theme-muted block">Kas Terkumpul</span><strong class="font-mono-num text-sm">${formatMoney(sim.currentKas)}</strong></div>
+                            <div class="theme-card border p-2.5 rounded-xl"><span class="theme-muted block">Diambil Setor</span><strong class="font-mono-num text-sm text-emerald-600">-${formatMoney(sim.kasUsed)}</strong></div>
+                            <div class="theme-card border p-2.5 rounded-xl"><span class="theme-muted block">Sisa Kas</span><strong class="font-mono-num text-sm">${formatMoney(sim.remainingKasAfterSetor)}</strong></div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                const rows = sim.deductions.length
+                    ? sim.deductions.map(d => `
+                        <tr class="border-b theme-border text-xs">
+                            <td class="py-2 px-2.5 font-bold">${escapeHtml(d.memberName)}</td>
+                            <td class="py-2 px-2.5 text-right font-mono-num theme-muted">${formatMoney(d.previousSavings)}</td>
+                            <td class="py-2 px-2.5 text-right font-mono-num font-bold text-rose-600">-${formatMoney(d.deductedAmount)}</td>
+                            <td class="py-2 px-2.5 text-right font-mono-num">
+                                <span class="font-bold">${formatMoney(d.remainingSavings)}</span>
+                                ${d.arrearsAmount > 0 ? `<span class="block text-[10px] text-amber-600">Tunggakan: ${formatMoney(d.arrearsAmount)}</span>` : ''}
+                            </td>
+                        </tr>
+                    `).join('')
+                    : `<tr><td colspan="4" class="py-3 text-center text-xs theme-muted">Tidak ada anggota berstatus Belum Bayar.</td></tr>`;
+
+                box.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-3 text-xs">
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-500 mt-0.5 text-sm"></i>
+                            <div class="leading-relaxed">
+                                <strong class="text-sm block text-amber-600">Kas Terkumpul Kurang ${formatMoney(sim.shortfall)} dari Target!</strong>
+                                Kas terkumpul (${formatMoney(sim.currentKas)}) diambil untuk penyetoran. Tabungan <strong>${sim.unpaidCount} anggota belum bayar</strong> akan dipotong otomatis dan dialokasikan menjadi <strong>Kas Penyetoran Selanjutnya</strong>.
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="theme-card border p-2.5 rounded-xl"><span class="theme-muted block">Kas Disetor</span><strong class="font-mono-num text-sm">${formatMoney(sim.kasUsed)}</strong></div>
+                            <div class="theme-card border p-2.5 rounded-xl"><span class="theme-muted block">Potong Tabungan</span><strong class="font-mono-num text-sm text-rose-600">${formatMoney(sim.totalSavingsDeducted)}</strong></div>
+                            <div class="theme-card border p-2.5 rounded-xl"><span class="theme-muted block">Kas Setoran Berikutnya</span><strong class="font-mono-num text-sm text-emerald-600">${formatMoney(sim.nextSetorKasFund)}</strong></div>
+                        </div>
+                        <div class="theme-card border rounded-xl overflow-hidden">
+                            <div class="px-3 py-2 theme-subtle text-[11px] font-extrabold uppercase">Rincian Potong Tabungan Anggota Belum Bayar</div>
+                            <div class="max-h-40 overflow-y-auto">
+                                <table class="w-full text-left">
+                                    <thead class="text-[10px] uppercase theme-muted border-b theme-border">
+                                        <tr><th class="py-1.5 px-2.5">Anggota</th><th class="py-1.5 px-2.5 text-right">Tabungan Awal</th><th class="py-1.5 px-2.5 text-right">Dipotong</th><th class="py-1.5 px-2.5 text-right">Sisa</th></tr>
+                                    </thead>
+                                    <tbody>${rows}</tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function executeSettlementNow() {
+            const dateStr = document.getElementById('settle-date-input').value || todayISO();
+            const targetVal = parseFloat(document.getElementById('settle-target-input').value) || 0;
+            const note = document.getElementById('settle-note-input').value.trim() || `Penyetoran Kas Periode #${db.settings.periodNumber}`;
+
+            if (targetVal <= 0) {
+                showToast('Target penyetoran harus lebih dari 0', 'error');
+                return;
+            }
+
+            const sim = simulateSettlement(targetVal);
+            if (sim.kasUsed <= 0 && sim.totalSavingsDeducted <= 0) {
+                showToast('Kas terkumpul dan tabungan anggota masih kosong.', 'warning');
+                return;
+            }
+
+            const stlId = 'stl_' + Date.now();
+            const period = db.settings.periodNumber || 1;
+            db.kasTerkumpul = sim.remainingKasAfterSetor;
+
+            if (sim.kasUsed > 0) {
+                db.transactions.unshift({
+                    id: 'tx_stl_' + Date.now(),
+                    date: dateStr,
+                    category: 'PENYETORAN',
+                    memberId: '',
+                    memberName: 'Bendahara Komunitas',
+                    amount: sim.kasUsed,
+                    note: `${note}${sim.shortfall > 0 ? ` (Kurang ${formatMoney(sim.shortfall)})` : ''}`,
+                    type: 'OUT',
+                    settlementId: stlId
+                });
+            }
+
+            sim.deductions.forEach((d, idx) => {
+                if (d.deductedAmount > 0) {
+                    const mbr = db.members.find(m => m.id === d.memberId);
+                    if (mbr) mbr.savings = Math.max(0, (Number(mbr.savings) || 0) - d.deductedAmount);
+
+                    db.kasTerkumpul += d.deductedAmount;
+                    db.nextSetorAllocation = (Number(db.nextSetorAllocation) || 0) + d.deductedAmount;
+
+                    db.transactions.unshift({
+                        id: 'tx_ded_' + Date.now() + '_' + idx,
+                        date: dateStr,
+                        category: 'POTONG_TABUNGAN',
+                        savingsDirection: 'DEDUCT',
+                        allocatedToKas: true,
+                        memberId: d.memberId,
+                        memberName: d.memberName,
+                        amount: d.deductedAmount,
+                        note: `Potong tabungan otomatis (${d.memberName}) -> Kas penyetoran selanjutnya`,
+                        type: 'IN',
+                        settlementId: stlId
+                    });
+                }
+            });
+
+            db.settlements.unshift({
+                id: stlId,
+                date: dateStr,
+                period: period,
+                targetAmount: targetVal,
+                kasUsed: sim.kasUsed,
+                shortfall: sim.shortfall,
+                totalSavingsDeducted: sim.totalSavingsDeducted,
+                note: note,
+                deductions: sim.deductions
+            });
+
+            db.members.forEach(m => {
+                m.hasPaidCurrent = false;
+                m.paidViaSavings = false;
+            });
+            db.settings.periodNumber = period + 1;
+
+            const dObj = new Date(dateStr + 'T00:00:00');
+            if (!isNaN(dObj.getTime())) {
+                dObj.setDate(dObj.getDate() + 7);
+                const nextIso = dObj.toISOString().slice(0, 10);
+                db.settings.nextScheduleDate = nextIso;
+                if (!db.schedules.some(s => s.date === nextIso)) {
+                    db.schedules.push({
+                        id: 'sch_' + Date.now(),
+                        date: nextIso,
+                        title: `Penyetoran Kas Malam Kamis Periode #${db.settings.periodNumber}`,
+                        targetAmount: targetVal,
+                        autoDeduct: true
+                    });
+                }
+            }
+
+            closeModal('modal-settlement');
+            saveDB();
+            showToast(sim.totalSavingsDeducted > 0
+                ? `Penyetoran diproses! ${formatMoney(sim.kasUsed)} disetor & ${formatMoney(sim.totalSavingsDeducted)} potongan tabungan masuk ke kas setoran berikutnya.`
+                : `Penyetoran sebesar ${formatMoney(sim.kasUsed)} berhasil diproses!`);
+        }
+
+        // =====================================================================
+        // RENDER DASHBOARD & TABEL MUTASI PEMBAYARAN
+        // =====================================================================
+        function getFilteredTransactions() {
+            const q = (document.getElementById('history-search')?.value || '').toLowerCase();
+            const fType = document.getElementById('history-filter-type')?.value || 'ALL';
+            const fMember = document.getElementById('history-filter-member')?.value || 'ALL';
+
+            return db.transactions.filter(tx => {
+                if (fType !== 'ALL' && tx.category !== fType) return false;
+                if (fMember !== 'ALL' && tx.memberId !== fMember) return false;
+                if (q && !`${tx.memberName} ${tx.note} ${tx.date}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+        }
+
+        function renderDashboardSection() {
+            const kas = Number(db.kasTerkumpul) || 0;
+            const target = Number(db.settings.targetSetoran) || 0;
+            const totalSav = db.members.reduce((s, m) => s + (Number(m.savings) || 0), 0);
+            const paidCount = db.members.filter(m => m.hasPaidCurrent).length;
+            const totalMbr = db.members.length;
+            const pct = totalMbr ? Math.round((paidCount / totalMbr) * 100) : 0;
+
+            const totalIn = db.transactions
+                .filter(t => t.category === 'KAS_MASUK' || t.category === 'PEMASUKAN_LAIN')
+                .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const totalOut = db.transactions
+                .filter(t => t.category === 'KAS_KELUAR' || t.category === 'PENYETORAN')
+                .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+            document.getElementById('kpi-kas-terkumpul').textContent = formatMoney(kas);
+            document.getElementById('kpi-total-in').textContent = formatMoney(totalIn);
+            document.getElementById('kpi-total-out').textContent = formatMoney(totalOut);
+            document.getElementById('kpi-total-tabungan').textContent = formatMoney(totalSav);
+            document.getElementById('kpi-target-setor').textContent = formatMoney(target);
+            document.getElementById('kpi-period-num').textContent = db.settings.periodNumber || 1;
+            document.getElementById('dash-list-period').textContent = db.settings.periodNumber || 1;
+            document.getElementById('kpi-member-paid').textContent = `${paidCount} / ${totalMbr}`;
+            document.getElementById('kpi-paid-bar').style.width = `${pct}%`;
+            document.getElementById('dash-next-alloc-fund').textContent = formatMoney(db.nextSetorAllocation || 0);
+
+            const sim = simulateSettlement(target);
+            const statusEl = document.getElementById('kpi-target-status');
+            const simExpEl = document.getElementById('dash-sim-explanation');
+
+            if (sim.isKasEnough) {
+                statusEl.innerHTML = `<span class="text-emerald-600"><i class="fa-solid fa-check-circle mr-1"></i>Kas Cukup (+${formatMoney(kas - target)})</span>`;
+                simExpEl.innerHTML = `Kas terkumpul <strong>${formatMoney(kas)}</strong> mencukupi target penyetoran <strong>${formatMoney(target)}</strong>.`;
+            } else {
+                statusEl.innerHTML = `<span class="text-amber-600"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Kurang ${formatMoney(sim.shortfall)}</span>`;
+                simExpEl.innerHTML = `Kas terkumpul kurang <strong>${formatMoney(sim.shortfall)}</strong>. Saat penyetoran diproses, tabungan <strong>${sim.unpaidCount} anggota belum bayar</strong> akan dipotong otomatis sebesar <strong>${formatMoney(sim.totalSavingsDeducted)}</strong> untuk kas penyetoran berikutnya.`;
+            }
+
+            document.getElementById('dash-next-schedule-date').textContent = formatHumanDate(db.settings.nextScheduleDate);
+
+            const mList = document.getElementById('dash-member-status-list');
+            mList.innerHTML = db.members.length
+                ? db.members.map(m => `
+                    <div class="p-3 rounded-xl theme-subtle border flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-extrabold text-xs sm:text-sm truncate">${escapeHtml(m.name)}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${m.hasPaidCurrent ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">
+                                    ${m.hasPaidCurrent ? 'Sudah Bayar' : 'Belum Bayar'}
+                                </span>
+                            </div>
+                            <div class="text-[11px] theme-muted mt-0.5">
+                                Tabungan: <strong class="font-mono-num">${formatMoney(m.savings)}</strong>
+                            </div>
+                        </div>
+                        <div class="shrink-0">
+                            ${m.hasPaidCurrent
+                                ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 text-[11px] font-extrabold"><i class="fa-solid fa-check mr-1"></i>Lunas</span>`
+                                : `<button onclick="quickPayMember('${m.id}')" class="px-3 py-1.5 rounded-xl btn-accent text-xs font-bold shadow-sm">Bayar Kas</button>`
+                            }
+                        </div>
+                    </div>
+                `).join('')
+                : `<div class="py-8 text-center text-xs theme-muted">Belum ada anggota terdaftar.</div>`;
+        }
+
+        function renderHistoryTable() {
+            const filtered = getFilteredTransactions();
+            const badgeMeta = {
+                KAS_MASUK: { label: 'Kas Masuk', cls: 'bg-emerald-500/15 text-emerald-600' },
+                PEMASUKAN_LAIN: { label: 'Pemasukan Lain', cls: 'bg-sky-500/15 text-sky-600' },
+                PENYETORAN: { label: 'Penyetoran', cls: 'badge-accent' },
+                POTONG_TABUNGAN: { label: 'Mutasi Tabungan', cls: 'bg-amber-500/15 text-amber-600' },
+                KAS_KELUAR: { label: 'Kas Keluar', cls: 'bg-rose-500/15 text-rose-600' }
+            };
+
+            const tbody = document.getElementById('history-table-body');
+            const mCards = document.getElementById('history-mobile-cards');
+            const summaryEl = document.getElementById('history-filtered-summary');
+            if (!tbody || !mCards) return;
+
+            const sumIn = filtered.filter(t => t.type === 'IN').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const sumOut = filtered.filter(t => t.type === 'OUT').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+            if (summaryEl) {
+                summaryEl.innerHTML = `
+                    <span>Menampilkan <strong>${filtered.length}</strong> mutasi pembayaran</span>
+                    <div class="flex flex-wrap items-center gap-4 font-mono-num">
+                        <span class="text-emerald-600">Total Masuk: +${formatMoney(sumIn)}</span>
+                        <span class="text-rose-600">Total Keluar/Setor: -${formatMoney(sumOut)}</span>
+                    </div>
+                `;
+            }
+
+            updateBulkDeleteButtonUI();
+
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs theme-muted">Belum ada data mutasi pembayaran (0).</td></tr>`;
+                mCards.innerHTML = `<div class="py-8 text-center text-xs theme-muted">Belum ada data mutasi pembayaran (0).</div>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(tx => {
+                const m = badgeMeta[tx.category] || { label: tx.category, cls: 'theme-subtle' };
+                const isChecked = selectedTxIds.has(tx.id);
+                return `
+                    <tr class="hover:opacity-95 ${isChecked ? 'theme-subtle' : ''}">
+                        <td class="py-3 px-3 text-center">
+                            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSelectSingleMutation('${tx.id}', this.checked)" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer">
+                        </td>
+                        <td class="py-3 px-3 text-xs theme-muted whitespace-nowrap">${escapeHtml(tx.date)}</td>
+                        <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${m.cls}">${m.label}</span></td>
+                        <td class="py-3 px-3 font-bold text-xs sm:text-sm">${escapeHtml(tx.memberName)}</td>
+                        <td class="py-3 px-3 text-xs theme-muted">${escapeHtml(tx.note)}</td>
+                        <td class="py-3 px-3 text-right font-mono-num font-extrabold whitespace-nowrap ${tx.type === 'IN' ? 'text-emerald-600' : 'text-rose-600'}">
+                            ${tx.type === 'IN' ? '+' : '-'}${formatMoney(tx.amount)}
+                        </td>
+                        <td class="py-3 px-4 text-center whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1.5">
+                                <button type="button" onclick="editTransactionRow('${tx.id}')" class="px-2.5 py-1 rounded-lg theme-subtle border text-xs font-bold text-accent-dynamic hover:opacity-80">
+                                    <i class="fa-solid fa-pen mr-1"></i>Edit
+                                </button>
+                                <button type="button" onclick="deleteTransactionRow('${tx.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 text-xs font-bold">
+                                    <i class="fa-solid fa-trash mr-1"></i>Hapus
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            mCards.innerHTML = filtered.map(tx => {
+                const m = badgeMeta[tx.category] || { label: tx.category, cls: 'theme-subtle' };
+                const isChecked = selectedTxIds.has(tx.id);
+                return `
+                    <div class="p-4 rounded-2xl theme-subtle border space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSelectSingleMutation('${tx.id}', this.checked)" class="w-4 h-4 rounded accent-emerald-600">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${m.cls}">${m.label}</span>
+                            </div>
+                            <span class="text-[11px] theme-muted">${escapeHtml(tx.date)}</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm truncate">${escapeHtml(tx.memberName)}</div>
+                                <div class="text-xs theme-muted truncate">${escapeHtml(tx.note)}</div>
+                            </div>
+                            <div class="font-mono-num font-extrabold text-sm shrink-0 ${tx.type === 'IN' ? 'text-emerald-600' : 'text-rose-600'}">
+                                ${tx.type === 'IN' ? '+' : '-'}${formatMoney(tx.amount)}
+                            </div>
+                        </div>
+                        <div class="flex justify-end gap-2 pt-2 border-t theme-border">
+                            <button type="button" onclick="editTransactionRow('${tx.id}')" class="px-3 py-1.5 rounded-xl theme-card border text-xs font-bold text-accent-dynamic">
+                                <i class="fa-solid fa-pen mr-1"></i>Edit
+                            </button>
+                            <button type="button" onclick="deleteTransactionRow('${tx.id}')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 text-xs font-bold">
+                                <i class="fa-solid fa-trash mr-1"></i>Hapus
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =====================================================================
+        // KALENDER PENYETORAN
+        // =====================================================================
+        function shiftCalendarMonth(delta) {
+            calMonth += delta;
+            if (calMonth < 0) { calMonth = 11; calYear--; }
+            else if (calMonth > 11) { calMonth = 0; calYear++; }
+            renderCalendarSection();
+        }
+
+        function resetCalendarToday() {
+            const now = new Date();
+            calYear = now.getFullYear();
+            calMonth = now.getMonth();
+            calSelectedDate = todayISO();
+            renderCalendarSection();
+        }
+
+        function selectCalendarDay(iso) {
+            calSelectedDate = iso;
+            renderCalendarSection();
+        }
+
+        function addScheduleItem(e) {
+            e.preventDefault();
+            const title = document.getElementById('sched-title').value.trim();
+            const targetAmount = parseFloat(document.getElementById('sched-target').value) || db.settings.targetSetoran;
+            const autoDeduct = document.getElementById('sched-auto-deduct').checked;
+            db.schedules.push({
+                id: 'sch_' + Date.now(),
+                date: calSelectedDate,
+                title,
+                targetAmount,
+                autoDeduct
+            });
+            document.getElementById('sched-title').value = '';
+            saveDB();
+            showToast(`Jadwal penyetoran pada ${formatHumanDate(calSelectedDate)} disimpan!`);
+        }
+
+        function deleteScheduleItem(schId) {
+            db.schedules = db.schedules.filter(s => s.id !== schId);
+            saveDB();
+            showToast('Jadwal penyetoran dihapus.');
+        }
+
+        function renderCalendarSection() {
+            document.getElementById('cal-header-label').textContent = `${MONTHS_ID[calMonth]} ${calYear}`;
+            const grid = document.getElementById('calendar-days-grid');
+            grid.innerHTML = '';
+
+            const firstDow = new Date(calYear, calMonth, 1).getDay();
+            const totalDays = new Date(calYear, calMonth + 1, 0).getDate();
+            const tdy = todayISO();
+
+            for (let i = 0; i < firstDow; i++) {
+                grid.innerHTML += `<div class="h-16 sm:h-20 rounded-xl theme-subtle opacity-40"></div>`;
+            }
+
+            for (let d = 1; d <= totalDays; d++) {
+                const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const dow = new Date(calYear, calMonth, d).getDay();
+                const isToday = iso === tdy;
+                const isSelected = iso === calSelectedDate;
+                const hasSettle = db.settlements.some(s => s.date === iso);
+                const hasSched = db.schedules.some(s => s.date === iso) || dow === 4;
+                const hasIn = db.transactions.some(t => t.date === iso && t.category === 'KAS_MASUK');
+
+                let indicators = '';
+                if (hasSettle) indicators += `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>`;
+                else if (hasSched) indicators += `<span class="w-2 h-2 rounded-full bg-amber-500"></span>`;
+                if (hasIn) indicators += `<span class="w-2 h-2 rounded-full bg-sky-500"></span>`;
+
+                grid.innerHTML += `
+                    <button type="button" onclick="selectCalendarDay('${iso}')" class="h-16 sm:h-20 rounded-xl p-1.5 sm:p-2 border text-left flex flex-col justify-between transition ${isSelected ? 'border-accent-dynamic ring-2 ring-emerald-500/25 theme-subtle' : 'theme-card hover:opacity-85'}">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="text-xs sm:text-sm font-extrabold ${isToday ? 'px-1.5 py-0.5 rounded-md btn-accent' : (dow === 0 ? 'text-rose-500' : '')}">${d}</span>
+                            ${dow === 4 ? '<span class="text-[9px] font-bold text-accent-dynamic hidden sm:inline">Kamis</span>' : ''}
+                        </div>
+                        <div class="flex items-center gap-1">${indicators}</div>
+                    </button>
+                `;
+            }
+
+            document.getElementById('cal-selected-human').textContent = formatHumanDate(calSelectedDate);
+            document.getElementById('sched-target').value = db.settings.targetSetoran;
+
+            const sim = simulateSettlement();
+            const daySchedules = db.schedules.filter(s => s.date === calSelectedDate);
+            const schedInfo = daySchedules.length
+                ? `<div class="p-2 rounded-lg badge-accent font-bold text-[11px]"><i class="fa-solid fa-bookmark mr-1"></i>Jadwal: ${escapeHtml(daySchedules.map(s => s.title).join(', '))}</div>`
+                : '';
+
+            document.getElementById('cal-selected-sim-panel').innerHTML = `
+                ${schedInfo}
+                <div class="flex justify-between"><span class="theme-muted">Kas Terkumpul:</span><strong class="font-mono-num">${formatMoney(sim.currentKas)}</strong></div>
+                <div class="flex justify-between"><span class="theme-muted">Target Penyetoran:</span><strong class="font-mono-num">${formatMoney(sim.targetAmount)}</strong></div>
+                <div class="border-t theme-border pt-2 font-semibold">
+                    ${sim.isKasEnough
+                        ? `<span class="text-emerald-600"><i class="fa-solid fa-check-circle mr-1"></i>Kas mencukupi untuk penyetoran penuh.</span>`
+                        : `<span class="text-amber-600"><i class="fa-solid fa-scissors mr-1"></i>Kas kurang ${formatMoney(sim.shortfall)}. Tabungan ${sim.unpaidCount} anggota belum bayar akan terpotong ${formatMoney(sim.totalSavingsDeducted)} untuk kas berikutnya.</span>`
+                    }
+                </div>
+            `;
+
+            const schContainer = document.getElementById('schedules-list-container');
+            schContainer.innerHTML = db.schedules.length
+                ? db.schedules.map(s => `
+                    <div class="p-3 rounded-xl theme-subtle border flex items-center justify-between gap-2 text-xs">
+                        <div>
+                            <strong class="block">${escapeHtml(s.title)}</strong>
+                            <span class="theme-muted">${escapeHtml(s.date)} • Target: <strong class="font-mono-num">${formatMoney(s.targetAmount)}</strong></span>
+                        </div>
+                        <button onclick="deleteScheduleItem('${s.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-600 font-bold">Hapus</button>
+                    </div>
+                `).join('')
+                : `<div class="py-6 text-center text-xs theme-muted">Belum ada jadwal penyetoran.</div>`;
+
+            const stlList = document.getElementById('settlement-records-list');
+            stlList.innerHTML = db.settlements.length
+                ? db.settlements.map(s => {
+                    const dedList = (s.deductions || []).filter(d => d.deductedAmount > 0);
+                    return `
+                        <div class="p-4 rounded-2xl theme-subtle border space-y-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded-md badge-accent text-[11px] font-extrabold">Periode #${s.period}</span>
+                                    <strong class="text-sm ml-1">${escapeHtml(s.note)}</strong>
+                                    <p class="text-xs theme-muted mt-1">Tanggal: <strong>${escapeHtml(s.date)}</strong> • Disetor: <strong class="font-mono-num text-emerald-600">${formatMoney(s.kasUsed)}</strong></p>
+                                </div>
+                                <button onclick="deleteSettlementRecord('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-600 text-xs font-bold shrink-0">Hapus</button>
+                            </div>
+                            ${dedList.length ? `
+                                <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs">
+                                    <strong class="text-amber-600">Potong Tabungan Otomatis (${formatMoney(s.totalSavingsDeducted)} ke kas berikutnya):</strong>
+                                    <div class="text-[11px] mt-0.5">${dedList.map(d => `${escapeHtml(d.memberName)} (-${formatMoney(d.deductedAmount)})`).join(', ')}</div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('')
+                : `<div class="py-6 text-center text-xs theme-muted">Belum ada riwayat penyetoran.</div>`;
+        }
+
+        function deleteSettlementRecord(stlId) {
+            const s = db.settlements.find(x => x.id === stlId);
+            if (!s) return;
+            openConfirmDialog(
+                'Hapus Penyetoran & Kembalikan Saldo?',
+                `Menghapus "${s.note}" akan mengembalikan Kas Terkumpul (${formatMoney(s.kasUsed)}) dan mengembalikan tabungan anggota (${formatMoney(s.totalSavingsDeducted)}).`,
+                () => {
+                    db.kasTerkumpul = (Number(db.kasTerkumpul) || 0) + (Number(s.kasUsed) || 0);
+                    (s.deductions || []).forEach(d => {
+                        if (d.deductedAmount > 0) {
+                            db.kasTerkumpul = Math.max(0, db.kasTerkumpul - d.deductedAmount);
+                            db.nextSetorAllocation = Math.max(0, (Number(db.nextSetorAllocation) || 0) - d.deductedAmount);
+                            const m = db.members.find(x => x.id === d.memberId);
+                            if (m) m.savings = (Number(m.savings) || 0) + d.deductedAmount;
+                        }
+                    });
+                    db.settlements = db.settlements.filter(x => x.id !== stlId);
+                    db.transactions = db.transactions.filter(t => t.settlementId !== stlId);
+                    saveDB();
+                    showToast('Penyetoran dihapus dan saldo Dashboard dikembalikan!');
+                }
+            );
+        }
+
+        // =====================================================================
+        // ANGGOTA & CRUD TABUNGAN
+        // =====================================================================
+        function renderMembersSection() {
+            const q = (document.getElementById('mbr-search-input')?.value || '').toLowerCase();
+            const st = document.getElementById('mbr-status-filter')?.value || 'ALL';
+
+            const filtered = db.members.filter(m => {
+                if (st === 'PAID' && !m.hasPaidCurrent) return false;
+                if (st === 'UNPAID' && m.hasPaidCurrent) return false;
+                if (q && !`${m.name} ${m.phone}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            const grid = document.getElementById('members-cards-grid');
+            if (grid) {
+                grid.innerHTML = filtered.length
+                    ? filtered.map(m => `
+                        <div class="theme-card border rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <h3 class="font-extrabold text-base truncate">${escapeHtml(m.name)}</h3>
+                                    <p class="text-xs theme-muted mt-0.5"><i class="fa-solid fa-phone text-[10px] mr-1"></i>${escapeHtml(m.phone || '-')}</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold shrink-0 ${m.hasPaidCurrent ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">
+                                    ${m.hasPaidCurrent ? 'Sudah Bayar' : 'Belum Bayar'}
+                                </span>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl theme-subtle border flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] theme-muted block">Saldo Tabungan</span>
+                                    <strong class="text-lg font-extrabold font-mono-num">${formatMoney(m.savings)}</strong>
+                                </div>
+                                <button onclick="openSavingsTxModal('${m.id}')" class="px-3 py-1.5 rounded-xl theme-card border text-xs font-extrabold text-accent-dynamic hover:opacity-85">
+                                    + / - Tabungan
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2 pt-2 border-t theme-border">
+                                ${m.hasPaidCurrent
+                                    ? `<button onclick="togglePaidMember('${m.id}')" class="px-3 py-1.5 rounded-xl theme-subtle border text-xs font-bold">Batalkan Lunas</button>`
+                                    : `<button onclick="quickPayMember('${m.id}')" class="px-3.5 py-2 rounded-xl btn-accent text-xs font-bold shadow-sm"><i class="fa-solid fa-coins mr-1"></i> Bayar Kas</button>`
+                                }
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="openMemberFormModal('${m.id}')" class="w-8 h-8 rounded-xl theme-subtle border flex items-center justify-center text-xs"><i class="fa-solid fa-pen"></i></button>
+                                    <button onclick="deleteMemberRecord('${m.id}')" class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-600 flex items-center justify-center text-xs"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')
+                    : `<div class="col-span-full py-10 text-center text-xs theme-muted theme-card border rounded-2xl">Belum ada anggota terdaftar.</div>`;
+            }
+
+            const savList = document.getElementById('savings-mutations-list');
+            if (savList) {
+                const savTxs = db.transactions.filter(t => t.category === 'POTONG_TABUNGAN');
+                savList.innerHTML = savTxs.length
+                    ? savTxs.map(t => `
+                        <div class="p-3.5 rounded-xl theme-subtle border flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div>
+                                <strong>${escapeHtml(t.memberName)}</strong> • <span class="theme-muted">${escapeHtml(t.date)}</span>
+                                <div class="theme-muted mt-0.5">${escapeHtml(t.note)}</div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <strong class="font-mono-num text-sm ${t.savingsDirection === 'TOPUP' ? 'text-emerald-600' : 'text-rose-600'}">
+                                    ${t.savingsDirection === 'TOPUP' ? '+' : '-'}${formatMoney(t.amount)}
+                                </strong>
+                                <button onclick="deleteTransactionRow('${t.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-600 font-bold">Hapus</button>
+                            </div>
+                        </div>
+                    `).join('')
+                    : `<div class="py-6 text-center text-xs theme-muted">Belum ada mutasi tabungan anggota.</div>`;
+            }
+        }
+
+        function togglePaidMember(memberId) {
+            const m = db.members.find(x => x.id === memberId);
+            if (!m) return;
+            m.hasPaidCurrent = !m.hasPaidCurrent;
+            saveDB();
+        }
+
+        function resetPeriodPaidStatuses() {
+            openConfirmDialog(
+                'Reset Status Pembayaran Anggota?',
+                'Seluruh anggota akan diubah menjadi "Belum Bayar" untuk periode iuran kas berikutnya.',
+                () => {
+                    db.members.forEach(m => { m.hasPaidCurrent = false; m.paidViaSavings = false; });
+                    saveDB();
+                    showToast('Status pembayaran anggota berhasil direset.');
+                }
+            );
+        }
+
+        function openMemberFormModal(memberId = '') {
+            const m = memberId ? db.members.find(x => x.id === memberId) : null;
+            document.getElementById('mbr-modal-heading').textContent = m ? 'Edit Data Anggota' : 'Tambah Anggota Baru';
+            document.getElementById('mbr-edit-id').value = m ? m.id : '';
+            document.getElementById('mbr-name-input').value = m ? m.name : '';
+            document.getElementById('mbr-phone-input').value = m ? (m.phone || '') : '';
+            document.getElementById('mbr-savings-input').value = m ? m.savings : 0;
+            document.getElementById('mbr-paid-select').value = m ? String(Boolean(m.hasPaidCurrent)) : 'false';
+            openModal('modal-member-form');
+        }
+
+        function saveMemberRecord(e) {
+            e.preventDefault();
+            const id = document.getElementById('mbr-edit-id').value;
+            const name = document.getElementById('mbr-name-input').value.trim();
+            const phone = document.getElementById('mbr-phone-input').value.trim();
+            const savings = Math.max(0, parseFloat(document.getElementById('mbr-savings-input').value) || 0);
+            const hasPaidCurrent = document.getElementById('mbr-paid-select').value === 'true';
+
+            if (!name) return;
+            if (id) {
+                const idx = db.members.findIndex(m => m.id === id);
+                if (idx >= 0) db.members[idx] = { ...db.members[idx], name, phone, savings, hasPaidCurrent };
+                showToast('Data anggota diperbarui.');
+            } else {
+                db.members.push({ id: 'm_' + Date.now(), name, phone, savings, hasPaidCurrent, paidViaSavings: false });
+                showToast('Anggota baru ditambahkan.');
+            }
+            closeModal('modal-member-form');
+            saveDB();
+        }
+
+        function deleteMemberRecord(memberId) {
+            const m = db.members.find(x => x.id === memberId);
+            if (!m) return;
+            openConfirmDialog('Hapus Anggota?', `Hapus "${m.name}" dari daftar anggota?`, () => {
+                db.members = db.members.filter(x => x.id !== memberId);
+                saveDB();
+                showToast('Anggota dihapus.');
+            });
+        }
+
+        function openSavingsTxModal(memberId) {
+            const m = db.members.find(x => x.id === memberId);
+            if (!m) return;
+            document.getElementById('sav-tx-member-id').value = m.id;
+            document.getElementById('sav-modal-member-info').textContent = `${m.name} • Saldo saat ini: ${formatMoney(m.savings)}`;
+            document.getElementById('sav-tx-type').value = 'TOPUP';
+            document.getElementById('sav-tx-amount').value = '';
+            document.getElementById('sav-tx-note').value = '';
+            openModal('modal-savings-tx');
+        }
+
+        function submitSavingsTx(e) {
+            e.preventDefault();
+            const memberId = document.getElementById('sav-tx-member-id').value;
+            const type = document.getElementById('sav-tx-type').value;
+            const amount = parseFloat(document.getElementById('sav-tx-amount').value) || 0;
+            const note = document.getElementById('sav-tx-note').value.trim();
+
+            const m = db.members.find(x => x.id === memberId);
+            if (!m || amount <= 0) return;
+            if (type === 'WITHDRAW' && amount > m.savings) {
+                showToast('Nominal penarikan melebihi saldo tabungan!', 'error');
+                return;
+            }
+
+            if (type === 'TOPUP') m.savings = (Number(m.savings) || 0) + amount;
+            else m.savings = Math.max(0, (Number(m.savings) || 0) - amount);
+
+            db.transactions.unshift({
+                id: 'tx_sav_' + Date.now(),
+                date: todayISO(),
+                category: 'POTONG_TABUNGAN',
+                savingsDirection: type,
+                allocatedToKas: false,
+                memberId: m.id,
+                memberName: m.name,
+                amount,
+                note: `${type === 'TOPUP' ? 'Setor Tabungan' : 'Tarik Tabungan'}: ${note}`,
+                type: type === 'TOPUP' ? 'IN' : 'OUT'
+            });
+
+            closeModal('modal-savings-tx');
+            saveDB();
+            showToast(`Mutasi tabungan ${m.name} berhasil disimpan!`);
+        }
+
+        // =====================================================================
+        // RESET DATA JADI NOL
+        // =====================================================================
+        function openResetZeroModal() {
+            document.getElementById('reset-preview-member-count').textContent = db.members.length;
+            openModal('modal-reset-zero');
+        }
+
+        function executeResetDataToZero() {
+            const mode = document.querySelector('input[name="reset_zero_mode"]:checked')?.value || 'KEEP_MEMBERS';
+            db.kasTerkumpul = 0;
+            db.nextSetorAllocation = 0;
+            db.transactions = [];
+            db.schedules = [];
+            db.settlements = [];
+            db.settings.periodNumber = 1;
+            db.settings.nextScheduleDate = nextThursdayISO();
+            selectedTxIds.clear();
+
+            if (mode === 'KEEP_MEMBERS') {
+                db.members = db.members.map(m => ({ ...m, savings: 0, hasPaidCurrent: false, paidViaSavings: false }));
+            } else {
+                db.members = [];
+            }
+
+            calcClearAll();
+            resetTxForm();
+            closeModal('modal-reset-zero');
+            saveDB(true);
+            showToast(mode === 'KEEP_MEMBERS'
+                ? 'Semua saldo & mutasi di-reset menjadi 0 (Daftar anggota dipertahankan).'
+                : 'Reset total berhasil! Seluruh data dikosongkan menjadi 0 bersih.');
+        }
+
+        // =====================================================================
+        // KALKULATOR & INPUT NOMINAL
+        // =====================================================================
+        function calcAppend(token) {
+            if (calcExpression === '0' && token !== '.') calcExpression = '';
+            calcExpression += token;
+            document.getElementById('calc-main-display').value = calcExpression || '0';
+            updateCalcSplitPreview();
+        }
+        function calcClearAll() {
+            calcExpression = '';
+            calcLastValue = 0;
+            const expEl = document.getElementById('calc-expression-label');
+            const dispEl = document.getElementById('calc-main-display');
+            if (expEl) expEl.textContent = '';
+            if (dispEl) dispEl.value = '0';
+            updateCalcSplitPreview();
+        }
+        function calcDeleteChar() {
+            calcExpression = calcExpression.slice(0, -1);
+            document.getElementById('calc-main-display').value = calcExpression || '0';
+            updateCalcSplitPreview();
+        }
+        function calcEvaluate() {
+            try {
+                const sanitized = calcExpression.replace(/%/g, '/100').replace(/[^0-9+\-*/.()]/g, '');
+                if (!sanitized) return 0;
+                const val = Function('"use strict"; return (' + sanitized + ')')();
+                if (Number.isFinite(val)) {
+                    document.getElementById('calc-expression-label').textContent = `${calcExpression} =`;
+                    calcLastValue = Math.max(0, Number(val.toFixed(2)));
+                    calcExpression = String(calcLastValue);
+                    document.getElementById('calc-main-display').value = calcExpression;
+                    updateCalcSplitPreview();
+                    if (nominalMode === 'CALCULATOR') document.getElementById('tx-form-amount').value = calcLastValue;
+                    return calcLastValue;
+                }
+            } catch (e) {}
+            return calcLastValue;
+        }
+        function getCurrentCalcValue() {
+            const dispVal = parseFloat(document.getElementById('calc-main-display')?.value) || 0;
+            return dispVal > 0 ? dispVal : (calcLastValue || 0);
+        }
+        function getCalcSplitValue() {
+            return Math.ceil(getCurrentCalcValue() / (db.members.length || 1));
+        }
+        function updateCalcSplitPreview() {
+            const total = getCurrentCalcValue();
+            const split = getCalcSplitValue();
+            const cEl = document.getElementById('calc-member-count-label');
+            if (cEl) cEl.textContent = db.members.length;
+            const sEl = document.getElementById('calc-split-per-member');
+            if (sEl) sEl.textContent = formatMoney(split);
+            if (document.getElementById('calc-btn-total-preview')) document.getElementById('calc-btn-total-preview').textContent = formatMoney(total);
+            if (document.getElementById('calc-btn-split-preview')) document.getElementById('calc-btn-split-preview').textContent = formatMoney(split);
+            if (document.getElementById('calc-btn-out-preview')) document.getElementById('calc-btn-out-preview').textContent = formatMoney(total);
+            if (document.getElementById('inline-calc-result-badge')) document.getElementById('inline-calc-result-badge').textContent = formatMoney(total);
+        }
+        function copyCalcToClipboard() {
+            const inp = document.getElementById('calc-main-display');
+            inp.select();
+            document.execCommand('copy');
+            showToast(`Hasil (${inp.value}) disalin!`);
+        }
+        function setNominalMode(mode) {
+            nominalMode = mode;
+            const btnM = document.getElementById('btn-mode-manual');
+            const btnC = document.getElementById('btn-mode-calc');
+            const pM = document.getElementById('panel-nominal-manual');
+            const pC = document.getElementById('panel-nominal-calc');
+            if (mode === 'MANUAL') {
+                btnM.className = 'px-3 py-1 rounded-lg text-xs font-bold transition btn-accent';
+                btnC.className = 'px-3 py-1 rounded-lg text-xs font-bold transition theme-muted';
+                pM.classList.remove('hidden');
+                pC.classList.add('hidden');
+            } else {
+                btnC.className = 'px-3 py-1 rounded-lg text-xs font-bold transition btn-accent';
+                btnM.className = 'px-3 py-1 rounded-lg text-xs font-bold transition theme-muted';
+                pC.classList.remove('hidden');
+                pM.classList.add('hidden');
+                pullFromCalculator('TOTAL');
+            }
+        }
+        function applyManualPreset(val) {
+            setNominalMode('MANUAL');
+            document.getElementById('tx-form-amount').value = val;
+        }
+        function pullFromCalculator(type = 'TOTAL') {
+            calcEvaluate();
+            const val = type === 'SPLIT' ? getCalcSplitValue() : getCurrentCalcValue();
+            document.getElementById('tx-form-amount').value = val > 0 ? val : db.settings.memberFee;
+            updateCalcSplitPreview();
+        }
+        function sendCalcToPayment(category, calcMode) {
+            calcEvaluate();
+            const val = calcMode === 'SPLIT' ? getCalcSplitValue() : getCurrentCalcValue();
+            switchTab('dashboard');
+            document.getElementById('tx-form-category').value = category;
+            onTxCategoryChange();
+            setNominalMode('CALCULATOR');
+            if (val > 0) document.getElementById('tx-form-amount').value = val;
+            document.getElementById('tx-form-note').value = category === 'KAS_MASUK'
+                ? `Kas Masuk (Otomatis dari Kalkulator) - Periode #${db.settings.periodNumber}`
+                : `Kas Keluar (Otomatis dari Kalkulator)`;
+            document.getElementById('payment-form-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // =====================================================================
+        // PDF EXPORT PROFESIONAL
+        // =====================================================================
+        function exportProfessionalPDF() {
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                showToast('Library PDF sedang dimuat...', 'warning');
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+
+            const totalIn = db.transactions.filter(t => t.category === 'KAS_MASUK' || t.category === 'PEMASUKAN_LAIN').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const totalOut = db.transactions.filter(t => t.category === 'KAS_KELUAR' || t.category === 'PENYETORAN').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const totalSav = db.members.reduce((s, m) => s + (Number(m.savings) || 0), 0);
+
+            doc.setFillColor(5, 150, 105);
+            doc.rect(0, 0, pageWidth, 32, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(15);
+            doc.text((db.settings.appName || 'MALAM KAMIS IURAN').toUpperCase(), 14, 14);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9);
+            doc.text(`Laporan Keuangan, Mutasi Pembayaran, Tabungan & Penyetoran • Dicetak: ${new Date().toLocaleString('id-ID')}`, 14, 22);
+
+            doc.autoTable({
+                startY: 38,
+                head: [['No', 'Tanggal', 'Jenis Mutasi', 'Anggota / Pihak', 'Keterangan', 'Nominal']],
+                body: db.transactions.length
+                    ? db.transactions.map((t, i) => [i + 1, t.date, t.category, t.memberName, t.note, `${t.type === 'IN' ? '+' : '-'} ${formatMoney(t.amount)}`])
+                    : [['-', '-', '-', '-', 'Belum ada mutasi (Saldo 0)', formatMoney(0)]],
+                theme: 'striped',
+                headStyles: { fillColor: [15, 23, 42], textColor: 255, fontSize: 8 },
+                bodyStyles: { fontSize: 7.8 },
+                columnStyles: { 0: { halign: 'center', cellWidth: 10 }, 5: { halign: 'right', fontStyle: 'bold', cellWidth: 28 } }
+            });
+
+            let y = doc.lastAutoTable.finalY + 8;
+            if (y > 245) { doc.addPage(); y = 18; }
+            doc.autoTable({
+                startY: y,
+                head: [['No', 'Nama Anggota', 'Telepon', 'Status Kas', 'Saldo Tabungan']],
+                body: db.members.length
+                    ? db.members.map((m, i) => [i + 1, m.name, m.phone || '-', m.hasPaidCurrent ? 'Sudah Bayar' : 'Belum Bayar', formatMoney(m.savings)])
+                    : [['-', 'Belum ada anggota', '-', '-', formatMoney(0)]],
+                foot: [['', 'TOTAL SALDO TABUNGAN', '', '', formatMoney(totalSav)]],
+                theme: 'grid',
+                headStyles: { fillColor: [5, 150, 105], textColor: 255, fontSize: 8 },
+                footStyles: { fillColor: [209, 250, 229], textColor: [6, 95, 70], fontStyle: 'bold', fontSize: 8 },
+                bodyStyles: { fontSize: 8 },
+                columnStyles: { 0: { halign: 'center', cellWidth: 10 }, 4: { halign: 'right', fontStyle: 'bold', cellWidth: 34 } }
+            });
+
+            y = doc.lastAutoTable.finalY + 8;
+            if (y > 250) { doc.addPage(); y = 18; }
+            doc.autoTable({
+                startY: y,
+                head: [['Ringkasan Saldo Akhir', 'Nilai']],
+                body: [
+                    ['Total Kas Masuk', formatMoney(totalIn)],
+                    ['Total Kas Keluar & Penyetoran', formatMoney(totalOut)],
+                    ['Kas Terkumpul (Saldo Kas Akhir)', formatMoney(db.kasTerkumpul)],
+                    ['Total Tabungan Anggota', formatMoney(totalSav)]
+                ],
+                theme: 'grid',
+                headStyles: { fillColor: [180, 83, 9], textColor: 255, fontSize: 8.5 },
+                bodyStyles: { fontSize: 8.5, fontStyle: 'bold' },
+                columnStyles: { 1: { halign: 'right', cellWidth: 45 } }
+            });
+
+            const fileName = `Laporan_${(db.settings.appName || 'MalamKamis').replace(/\s+/g, '_')}_${todayISO()}.pdf`;
+            doc.save(fileName);
+            showToast(`Laporan PDF (${fileName}) berhasil diunduh!`);
+        }
+
+        // =====================================================================
+        // GOOGLE OAUTH 2.0 & DRIVE SYNC
+        // =====================================================================
+        function loadOAuthSession() {
+            try {
+                const raw = localStorage.getItem(OAUTH_SESSION_KEY);
+                if (raw) oauthSession = { ...oauthSession, ...JSON.parse(raw) };
+            } catch (e) {}
+            updateOAuthStatusUI();
+        }
+        function saveOAuthSession() {
+            try { localStorage.setItem(OAUTH_SESSION_KEY, JSON.stringify(oauthSession)); } catch (e) {}
+            updateOAuthStatusUI();
+        }
+        function initGoogleIdentityServices() {
+            const checkGsi = setInterval(() => {
+                if (window.google && google.accounts && google.accounts.oauth2) {
+                    clearInterval(checkGsi);
+                    googleTokenClient = google.accounts.oauth2.initTokenClient({
+                        client_id: window.PERMANENT_GDRIVE_CLIENT_ID,
+                        scope: GDRIVE_SCOPES,
+                        callback: async (res) => {
+                            if (res && res.access_token) {
+                                gdriveAccessToken = res.access_token;
+                                oauthSession.mode = 'OAUTH';
+                                oauthSession.autoLoginEnabled = document.getElementById('login-autologin-checkbox')?.checked ?? true;
+                                try {
+                                    const u = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: `Bearer ${gdriveAccessToken}` } });
+                                    if (u.ok) {
+                                        const info = await u.json();
+                                        oauthSession.userEmail = info.email || '';
+                                        oauthSession.userName = info.name || info.email || 'Google User';
+                                    }
+                                } catch (e) {}
+                                saveOAuthSession();
+                                document.getElementById('login-modal').classList.add('hidden');
+                                showToast('Google OAuth 2.0 terhubung!');
+                                await loadFromGoogleDrive(true);
+                            }
+                        }
+                    });
+                }
+            }, 300);
+            setTimeout(() => clearInterval(checkGsi), 10000);
+        }
+        function triggerGoogleOAuthLogin(silent = false) {
+            if (!googleTokenClient) {
+                if (!silent) showToast('Layanan Google OAuth sedang dimuat. Anda dapat menggunakan Mode Lokal.', 'warning');
+                return;
+            }
+            googleTokenClient.requestAccessToken({ prompt: silent ? '' : 'consent', login_hint: oauthSession.userEmail || undefined });
+        }
+        function enterOfflineLocalMode() {
+            oauthSession.mode = 'LOCAL';
+            oauthSession.autoLoginEnabled = document.getElementById('login-autologin-checkbox')?.checked ?? true;
+            saveOAuthSession();
+            document.getElementById('login-modal').classList.add('hidden');
+            showToast('Masuk dalam Mode Lokal (Offline).', 'info');
+        }
+        function toggleAutoLoginPreference(checked) {
+            oauthSession.autoLoginEnabled = checked;
+            saveOAuthSession();
+        }
+        function openLoginOrAccountModal() {
+            document.getElementById('login-autologin-checkbox').checked = oauthSession.autoLoginEnabled;
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+        function updateOAuthStatusUI() {
+            const badge = document.getElementById('oauth-status-badge');
+            const pill = document.getElementById('header-user-label');
+            const sUser = document.getElementById('settings-oauth-user');
+            const sSync = document.getElementById('settings-last-sync');
+            const sToggle = document.getElementById('settings-autologin-toggle');
+            if (sToggle) sToggle.checked = Boolean(oauthSession.autoLoginEnabled);
+            if (sSync) sSync.textContent = oauthSession.lastSync || '-';
+
+            if (oauthSession.mode === 'OAUTH') {
+                badge.innerHTML = gdriveAccessToken
+                    ? `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Google Drive Aktif`
+                    : `<span class="w-2 h-2 rounded-full bg-sky-500"></span> Auto-Login (${escapeHtml(oauthSession.userEmail || 'OAuth')})`;
+                pill.textContent = oauthSession.userName || 'OAuth';
+                if (sUser) sUser.textContent = oauthSession.userEmail || 'Akun Google';
+            } else {
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Mode Lokal`;
+                pill.textContent = 'Lokal';
+                if (sUser) sUser.textContent = 'Penyimpanan Lokal';
+            }
+        }
+        async function findDriveDbFile() {
+            if (!gdriveAccessToken) return null;
+            const q = encodeURIComponent(`name='${GDRIVE_DB_FILENAME}' and trashed=false`);
+            const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`, { headers: { Authorization: `Bearer ${gdriveAccessToken}` } });
+            if (!res.ok) return null;
+            const data = await res.json();
+            return (data.files && data.files.length > 0) ? data.files[0].id : null;
+        }
+        async function loadFromGoogleDrive(silent = false) {
+            if (!gdriveAccessToken) { if (!silent) triggerGoogleOAuthLogin(false); return; }
+            try {
+                const fileId = await findDriveDbFile();
+                if (!fileId) { await syncToGoogleDrive(silent); return; }
+                gdriveFileId = fileId;
+                const res = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, { headers: { Authorization: `Bearer ${gdriveAccessToken}` } });
+                if (res.ok) {
+                    const cloudDb = await res.json();
+                    if (cloudDb && Array.isArray(cloudDb.members)) {
+                        db = { ...buildDefaultDB(), ...cloudDb };
+                        localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(db));
+                        applyAppearance();
+                        renderEverything();
+                        oauthSession.lastSync = new Date().toLocaleTimeString('id-ID');
+                        saveOAuthSession();
+                        if (!silent) showToast('Database dimuat dari Google Drive!');
+                    }
+                }
+            } catch (e) {}
+        }
+        async function syncToGoogleDrive(silent = false) {
+            if (!gdriveAccessToken) { if (!silent) triggerGoogleOAuthLogin(false); return; }
+            const icon = document.getElementById('sync-icon');
+            if (icon) icon.classList.add('fa-spin');
+            try {
+                if (!gdriveFileId) gdriveFileId = await findDriveDbFile();
+                const metadata = { name: GDRIVE_DB_FILENAME, mimeType: 'application/json' };
+                const boundary = '-------malamkamisboundary314159';
+                const body = `\r\n--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(db)}\r\n--${boundary}--`;
+                const url = gdriveFileId
+                    ? `https://www.googleapis.com/upload/drive/v3/files/${gdriveFileId}?uploadType=multipart`
+                    : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
+                const res = await fetch(url, {
+                    method: gdriveFileId ? 'PATCH' : 'POST',
+                    headers: { Authorization: `Bearer ${gdriveAccessToken}`, 'Content-Type': `multipart/related; boundary="${boundary}"` },
+                    body
+                });
+                if (res.ok) {
+                    const r = await res.json();
+                    if (r.id) gdriveFileId = r.id;
+                    oauthSession.lastSync = new Date().toLocaleTimeString('id-ID');
+                    saveOAuthSession();
+                    if (!silent) showToast('Tersinkron ke Google Drive!');
+                }
+            } catch (e) {} finally {
+                if (icon) icon.classList.remove('fa-spin');
+            }
+        }
+
+        // =====================================================================
+        // SETTINGS, THEMES, FONTS & HELPERS
+        // =====================================================================
+        function changeTheme(themeId) { db.settings.theme = themeId; applyAppearance(); saveDB(); }
+        function changeAppFont(fontCss) { db.settings.fontFamily = fontCss; applyAppearance(); saveDB(); }
+        function applyAppearance() {
+            document.documentElement.setAttribute('data-theme', db.settings.theme || 'mint-emerald');
+            document.documentElement.style.setProperty('--app-font', db.settings.fontFamily || "'Plus Jakarta Sans', sans-serif");
+            const fSel = document.getElementById('settings-font-select');
+            if (fSel) fSel.value = db.settings.fontFamily || "'Plus Jakarta Sans', sans-serif";
+            document.getElementById('header-app-name').textContent = db.settings.appName || 'Malam Kamis Iuran';
+            document.getElementById('login-brand-title').textContent = db.settings.appName || 'Malam Kamis Iuran';
+            document.getElementById('header-logo-icon').className = `fa-solid ${db.settings.logoIcon || 'fa-moon'} text-lg`;
+            document.getElementById('login-brand-icon').className = `fa-solid ${db.settings.logoIcon || 'fa-moon'} text-2xl`;
+            const cur = CURRENCIES[db.settings.currency] || CURRENCIES.IDR;
+            document.getElementById('currency-label-inline').textContent = cur.symbol;
+            renderThemeCards();
+        }
+        function renderThemeCards() {
+            const c = document.getElementById('theme-cards-selector');
+            if (!c) return;
+            c.innerHTML = ELEGANT_THEMES.map(t => {
+                const act = db.settings.theme === t.id;
+                return `
+                    <button type="button" onclick="changeTheme('${t.id}')" class="p-3 rounded-xl border text-left flex items-center justify-between transition ${act ? 'border-accent-dynamic theme-subtle' : 'theme-card hover:opacity-90'}">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-5 h-5 rounded-full border flex items-center justify-center" style="background:${t.swatch}">
+                                <span class="w-2 h-2 rounded-full" style="background:${t.accent2}"></span>
+                            </span>
+                            <span class="text-xs font-bold">${t.name}</span>
+                        </div>
+                        ${act ? '<i class="fa-solid fa-circle-check text-accent-dynamic text-sm"></i>' : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+        function populateSettingsFields() {
+            document.getElementById('set-community-name').value = db.settings.appName;
+            document.getElementById('set-community-icon').value = db.settings.logoIcon || 'fa-moon';
+            document.getElementById('set-target-setoran').value = db.settings.targetSetoran;
+            document.getElementById('set-iuran-anggota').value = db.settings.memberFee;
+            document.getElementById('set-currency-code').value = db.settings.currency;
+            document.getElementById('set-next-schedule').value = db.settings.nextScheduleDate;
+        }
+        function saveCommunitySettings(e) {
+            e.preventDefault();
+            db.settings.appName = document.getElementById('set-community-name').value.trim() || 'Malam Kamis Iuran';
+            db.settings.logoIcon = document.getElementById('set-community-icon').value;
+            db.settings.targetSetoran = parseFloat(document.getElementById('set-target-setoran').value) || 200000;
+            db.settings.memberFee = parseFloat(document.getElementById('set-iuran-anggota').value) || 25000;
+            db.settings.currency = document.getElementById('set-currency-code').value;
+            db.settings.nextScheduleDate = document.getElementById('set-next-schedule').value;
+            applyAppearance();
+            saveDB();
+            showToast('Pengaturan komunitas disimpan!');
+        }
+        function downloadJsonBackup() {
+            const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Backup_MalamKamisIuran_${todayISO()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        function restoreJsonBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    if (!parsed || !Array.isArray(parsed.members)) throw new Error('JSON tidak valid');
+                    db = { ...buildDefaultDB(), ...parsed };
+                    applyAppearance();
+                    saveDB();
+                    showToast('Data berhasil dipulihkan!');
+                } catch (err) {
+                    showToast('Gagal restore JSON: ' + err.message, 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+        function populatePaymentFormMembers() {
+            const sel = document.getElementById('tx-form-member');
+            const filterSel = document.getElementById('history-filter-member');
+            if (sel) {
+                const prev = sel.value;
+                sel.innerHTML = db.members.length
+                    ? db.members.map(m => `<option value="${m.id}">${escapeHtml(m.name)} (${m.hasPaidCurrent ? 'Sudah Bayar' : 'Belum Bayar'})</option>`).join('')
+                    : `<option value="">-- Belum ada anggota --</option>`;
+                if (prev && db.members.some(m => m.id === prev)) sel.value = prev;
+            }
+            if (filterSel) {
+                const prevF = filterSel.value;
+                filterSel.innerHTML = `<option value="ALL">Semua Anggota</option>` + db.members.map(m => `<option value="${m.id}">${escapeHtml(m.name)}</option>`).join('');
+                if (prevF && (prevF === 'ALL' || db.members.some(m => m.id === prevF))) filterSel.value = prevF;
+            }
+        }
+        function onTxCategoryChange() {
+            const cat = document.getElementById('tx-form-category').value;
+            document.getElementById('tx-member-select-wrap').classList.toggle('hidden', cat !== 'KAS_MASUK');
+            document.getElementById('tx-party-input-wrap').classList.toggle('hidden', cat === 'KAS_MASUK');
+        }
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.toggle('hidden', el.id !== 'tab-' + tabId));
+            document.querySelectorAll('.nav-desktop').forEach(btn => {
+                const act = btn.dataset.tab === tabId;
+                btn.className = act
+                    ? 'nav-desktop px-3 py-1.5 rounded-lg text-xs font-extrabold btn-accent shadow-sm transition flex items-center gap-1.5'
+                    : 'nav-desktop px-3 py-1.5 rounded-lg text-xs font-bold theme-muted hover:opacity-80 transition flex items-center gap-1.5';
+            });
+            document.querySelectorAll('.nav-mobile').forEach(btn => {
+                const act = btn.dataset.tab === tabId;
+                btn.className = act
+                    ? 'nav-mobile flex flex-col items-center justify-center gap-1 text-[10px] font-extrabold text-accent-dynamic'
+                    : 'nav-mobile flex flex-col items-center justify-center gap-1 text-[10px] font-bold theme-muted';
+            });
+            if (tabId === 'settings') populateSettingsFields();
+            if (tabId === 'calendar') renderCalendarSection();
+        }
+        function formatMoney(amount) {
+            const cur = CURRENCIES[db.settings.currency] || CURRENCIES.IDR;
+            const formatted = new Intl.NumberFormat(cur.locale, { minimumFractionDigits: cur.decimals, maximumFractionDigits: cur.decimals }).format(Number(amount) || 0);
+            return `${cur.symbol} ${formatted}`;
+        }
+        function formatHumanDate(iso) {
+            if (!iso) return '-';
+            const p = iso.split('-');
+            if (p.length !== 3) return iso;
+            const d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+            return `${DAYS_ID[d.getDay()]}, ${d.getDate()} ${MONTHS_ID[d.getMonth()]} ${d.getFullYear()}`;
+        }
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function showToast(msg, type = 'success') {
+            const c = document.getElementById('toast-container');
+            const bg = { success: 'bg-emerald-600 text-white', warning: 'bg-amber-600 text-white', error: 'bg-rose-600 text-white', info: 'bg-slate-800 text-white' }[type] || 'bg-emerald-600 text-white';
+            const el = document.createElement('div');
+            el.className = `${bg} pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2.5 animate-fade-slide`;
+            el.innerHTML = `<i class="fa-solid fa-circle-info"></i><span class="flex-1">${escapeHtml(msg)}</span>`;
+            c.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 250); }, 3500);
+        }
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function openConfirmDialog(title, msg, onConfirm) {
+            document.getElementById('confirm-dlg-title').textContent = title;
+            document.getElementById('confirm-dlg-msg').textContent = msg;
+            document.getElementById('confirm-dlg-ok').onclick = () => { closeModal('modal-confirm-dialog'); onConfirm(); };
+            openModal('modal-confirm-dialog');
+        }
+        function renderEverything() {
+            renderDashboardSection();
+            populatePaymentFormMembers();
+            renderHistoryTable();
+            renderCalendarSection();
+            renderMembersSection();
+            updateCalcSplitPreview();
+            updateOAuthStatusUI();
+        }
+    </script>
+    <!-- Registrasi Service Worker untuk PWA -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then((reg) => console.log('Service Worker terdaftar:', reg.scope))
+        .catch((err) => console.error('Service Worker gagal:', err));
+    });
+  }
+</script>
+</body>
+</html>
